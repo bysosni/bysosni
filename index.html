@@ -4,11 +4,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>SOSNI — Official Website</title>
-<meta name="description" content="Avasta SOSNI maailm.">
+<meta name="theme-color" content="#f7f5f0">
+<meta name="description" content="SOSNI — aksessuaar, mis ei jää märkamata. Inspireeritud Simbast.">
+<title>SOSNI — Aksessuaar, mis ei jää märkamata.</title>
 
 <style>
+
+:root {
+    --paper: #f7f5f0;
+    --ink: #191817;
+    --ginger: #bb6935;
+    --soft: #e8dfd3;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -17,28 +25,51 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 85px;
 }
 
 body {
-    background: #f5f3ee;
-    color: #191919;
-    font-family: Arial, Helvetica, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Helvetica, Arial, sans-serif;
+    overflow-x: hidden;
 }
 
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img, video {
+    display: block;
+    width: 100%;
+}
+
+::selection {
+    background: #d6a17a;
+    color: #191817;
+}
+
+/* NAVIGATION */
+
 header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 32px 5%;
+    z-index: 20;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 28px 6%;
-    border-bottom: 1px solid #d8d5cf;
 }
 
 .logo {
-    font-size: 32px;
-    letter-spacing: 6px;
-    font-weight: 400;
-    text-decoration: none;
-    color: inherit;
+    width: 105px;
+}
+
+.logo img {
+    width: 100%;
 }
 
 nav {
@@ -47,216 +78,892 @@ nav {
 }
 
 nav a {
-    color: inherit;
-    text-decoration: none;
     font-size: 11px;
-    letter-spacing: 2px;
     text-transform: uppercase;
+    letter-spacing: 1.5px;
+    transition: color .3s;
 }
 
+nav a:hover {
+    color: var(--ginger);
+}
+
+/* HERO */
+
 .hero {
-    min-height: 85vh;
-    display: flex;
-    flex-direction: column;
+    position: relative;
+    min-height: 100svh;
+    display: grid;
+    grid-template-columns: 55% 45%;
+    padding: 125px 5% 50px;
     align-items: center;
-    justify-content: center;
-    padding: 50px 6%;
-    text-align: center;
+}
+
+.hero-copy {
+    position: relative;
+    z-index: 3;
+    padding: 50px 0;
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    font-size: 10px;
+    letter-spacing: 2.8px;
+    color: var(--ginger);
 }
 
 .hero h1 {
-    font-family: Georgia, serif;
-    font-size: clamp(80px, 22vw, 320px);
+    font-size: clamp(48px, 6.3vw, 110px);
+    line-height: .96;
+    letter-spacing: -.075em;
     font-weight: 400;
-    letter-spacing: -0.07em;
-    line-height: 1;
+    margin: 40px -40px 42px 0;
 }
 
-.hero p {
-    margin-top: 30px;
-    font-size: 11px;
-    letter-spacing: 6px;
-    text-transform: uppercase;
+.hero h1 span {
+    display: block;
 }
 
-section {
-    padding: 110px 8%;
+.hero h1 .accent {
+    color: var(--ginger);
 }
 
-.label {
-    font-size: 11px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    margin-bottom: 30px;
-}
-
-h2 {
-    font-family: Georgia, serif;
-    font-size: clamp(35px, 6vw, 80px);
-    font-weight: 400;
-    margin-bottom: 30px;
-}
-
-.story {
-    background: #1b1b1b;
-    color: #f5f3ee;
-}
-
-.story p {
-    max-width: 650px;
-    font-size: 17px;
-    line-height: 1.9;
-}
-
-.collection {
-    border-bottom: 1px solid #d8d5cf;
-}
-
-.products {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 25px;
-}
-
-.product-image {
-    aspect-ratio: 4 / 5;
-    background: #e3e0da;
-    display: flex;
+.small-link {
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
-    overflow: hidden;
+    gap: 25px;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 12px;
+    font-size: 11px;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
 }
 
-.product-image img {
-    width: 100%;
+.small-link span {
+    transition: transform .3s;
+}
+
+.small-link:hover span {
+    transform: translateY(5px);
+}
+
+.hero-media {
+    position: relative;
+    height: 75svh;
+    min-height: 440px;
+    overflow: hidden;
+    background: #e9e1d7;
+}
+
+.hero-media video,
+.hero-media .poster {
+    position: absolute;
+    inset: 0;
     height: 100%;
+    width: 100%;
     object-fit: cover;
 }
 
-.product-image span {
-    font-size: 12px;
-    letter-spacing: 3px;
+.hero-media video {
+    opacity: 0;
+    transition: opacity .6s;
 }
 
-.product-name {
-    padding: 20px 0;
-    font-size: 13px;
-    letter-spacing: 2px;
+.hero-media video.ready {
+    opacity: 1;
 }
 
-.contact {
-    text-align: center;
+.video-control {
+    position: absolute;
+    z-index: 4;
+    bottom: 18px;
+    right: 18px;
+    border: 1px solid white;
+    background: rgba(0,0,0,.2);
+    color: white;
+    padding: 10px 16px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    cursor: pointer;
 }
 
-.contact p {
-    line-height: 1.8;
-    color: #777;
-}
-
-footer {
-    display: flex;
-    justify-content: space-between;
-    padding: 25px 6%;
-    border-top: 1px solid #d8d5cf;
+.media-caption {
+    position: absolute;
+    left: 20px;
+    bottom: 22px;
+    color: white;
     font-size: 10px;
     letter-spacing: 2px;
+    z-index: 3;
 }
 
-@media (max-width: 600px) {
+/* SIMBA'S HAIR */
+
+.hair {
+    position: absolute;
+    pointer-events: none;
+    z-index: 2;
+    overflow: visible;
+    opacity: .8;
+}
+
+.hair-one {
+    width: 130px;
+    left: 8%;
+    top: 15%;
+    transform: rotate(-24deg);
+}
+
+.hair-two {
+    width: 190px;
+    left: 40%;
+    bottom: 4%;
+    transform: rotate(45deg);
+}
+
+.hair-three {
+    width: 190px;
+    right: 5%;
+    top: 4%;
+}
+
+.hair path {
+    stroke: var(--ginger);
+    fill: none;
+    stroke-linecap: round;
+}
+
+/* TRANSITION */
+
+.signature {
+    overflow: hidden;
+    border-top: 1px solid #d5cec5;
+    border-bottom: 1px solid #d5cec5;
+    padding: 28px 0;
+}
+
+.signature-track {
+    width: max-content;
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    animation: marquee 42s linear infinite;
+}
+
+.signature-track span {
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.signature-track i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ginger);
+}
+
+@keyframes marquee {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* COLLECTION */
+
+.collection {
+    padding: 130px 8% 100px;
+    position: relative;
+}
+
+.section-number {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--ginger);
+}
+
+.collection-heading {
+    font-size: clamp(48px, 8vw, 130px);
+    font-weight: 400;
+    letter-spacing: -.075em;
+    line-height: 1;
+    margin: 25px 0 75px;
+}
+
+.collection-layout {
+    display: grid;
+    grid-template-columns: 1.1fr .75fr;
+    column-gap: 13%;
+    align-items: start;
+}
+
+.photo {
+    overflow: hidden;
+}
+
+.photo img {
+    transition: transform 1.2s cubic-bezier(.2,.7,.2,1);
+}
+
+.photo:hover img {
+    transform: scale(1.035);
+}
+
+.photo-one img {
+    aspect-ratio: 4/5;
+    object-fit: cover;
+}
+
+.photo-two {
+    margin-top: 200px;
+}
+
+.photo-two img {
+    aspect-ratio: 3/4;
+    object-fit: cover;
+}
+
+.photo-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-top: 18px;
+}
+
+.collection-note {
+    max-width: 430px;
+    margin-top: 60px;
+    font-size: clamp(24px, 3vw, 44px);
+    letter-spacing: -.045em;
+    line-height: 1.2;
+}
+
+/* SIMBA STORY */
+
+.story {
+    position: relative;
+    background: #e8cbb1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    min-height: 650px;
+    padding: 90px 8%;
+    gap: 10%;
+}
+
+.story-image {
+    overflow: hidden;
+}
+
+.story-image img {
+    aspect-ratio: 4/5;
+    object-fit: cover;
+}
+
+.story h2 {
+    font-size: clamp(50px, 7vw, 115px);
+    font-weight: 400;
+    letter-spacing: -.08em;
+    line-height: .95;
+    margin: 30px 0;
+}
+
+.story p {
+    font-size: 17px;
+    max-width: 450px;
+    line-height: 1.8;
+}
+
+.story .section-number {
+    color: #86451f;
+}
+
+/* PACKAGING */
+
+.packaging {
+    padding: 140px 8%;
+}
+
+.packaging-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 40px;
+    margin-bottom: 50px;
+}
+
+.packaging h2 {
+    font-size: clamp(45px, 6vw, 95px);
+    font-weight: 400;
+    letter-spacing: -.065em;
+    margin-top: 20px;
+}
+
+.packaging-intro p {
+    font-size: 14px;
+    max-width: 260px;
+    line-height: 1.7;
+}
+
+.packaging-images {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5%;
+}
+
+.packaging-images img {
+    aspect-ratio: 4/5;
+    object-fit: cover;
+}
+
+.packaging-images figure:nth-child(2) {
+    margin-top: 100px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #191817;
+    color: var(--paper);
+    padding: 85px 6% 30px;
+    position: relative;
+}
+
+footer h2 {
+    font-size: clamp(40px, 6vw, 95px);
+    letter-spacing: -.06em;
+    line-height: 1.05;
+    font-weight: 400;
+    max-width: 850px;
+    margin: 25px 0 60px;
+}
+
+.footer-logo {
+    width: min(100%, 900px);
+    margin: 70px auto 50px;
+    filter: brightness(0) invert(1);
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #555;
+    padding-top: 25px;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+/* SCROLL ANIMATIONS */
+
+.js .reveal {
+    opacity: 0;
+    transform: translateY(45px);
+    transition:
+        opacity 1s ease,
+        transform 1.2s cubic-bezier(.2,.7,.2,1);
+}
+
+.js .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.delay {
+    transition-delay: .15s !important;
+}
+
+.hero-copy {
+    animation: enter 1.3s ease both;
+}
+
+@keyframes enter {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 760px) {
+
     header {
-        flex-direction: column;
-        gap: 22px;
+        padding: 25px 6%;
+    }
+
+    .logo {
+        width: 85px;
     }
 
     nav {
-        gap: 20px;
+        gap: 14px;
     }
 
-    .products {
-        grid-template-columns: 1fr;
-    }
-
-    section {
-        padding: 70px 7%;
+    nav a {
+        font-size: 9px;
+        letter-spacing: .6px;
     }
 
     .hero {
-        min-height: 70vh;
+        grid-template-columns: 1fr;
+        padding: 95px 6% 25px;
+        min-height: auto;
+    }
+
+    .hero-copy {
+        padding: 25px 0 45px;
+    }
+
+    .hero h1 {
+        font-size: clamp(45px, 11vw, 80px);
+        margin: 25px 0 35px;
+    }
+
+    .hero-media {
+        height: 65svh;
+        min-height: 350px;
+    }
+
+    .hair-one {
+        width: 80px;
+        left: 70%;
+        top: 8%;
+    }
+
+    .hair-two {
+        width: 100px;
+        left: 0;
+        bottom: 0;
+    }
+
+    .collection {
+        padding: 80px 6%;
+    }
+
+    .collection-heading {
+        margin-bottom: 40px;
+    }
+
+    .collection-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .photo-two {
+        margin-top: 0;
+        width: 78%;
+        margin-left: auto;
+    }
+
+    .story {
+        grid-template-columns: 1fr;
+        padding: 70px 6%;
+        gap: 35px;
+    }
+
+    .story-image {
+        width: 85%;
+    }
+
+    .packaging {
+        padding: 80px 6%;
+    }
+
+    .packaging-intro {
+        flex-direction: column;
+        align-items: start;
+        gap: 20px;
+    }
+
+    .packaging-images {
+        gap: 15px;
+    }
+
+    .packaging-images figure:nth-child(2) {
+        margin-top: 45px;
+    }
+
+    footer {
+        padding: 60px 6% 25px;
+    }
+
+    .footer-bottom {
+        gap: 15px;
+        font-size: 9px;
     }
 }
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .js .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+
 </style>
 </head>
 
 <body>
 
 <header>
-    <a class="logo" href="#">sosni</a>
+    <a class="logo" href="#avaleht">
+        <img src="logo.webp" alt="SOSNI">
+    </a>
 
     <nav>
-        <a href="#meist">Meist</a>
         <a href="#tooted">Tooted</a>
+        <a href="#lugu">Meie lugu</a>
         <a href="#kontakt">Kontakt</a>
     </nav>
 </header>
 
 <main>
 
-    <div class="hero">
-        <h1>sosni.</h1>
-        <p>Discover our world</p>
+<!-- AVALEHT -->
+
+<section class="hero" id="avaleht">
+
+    <svg class="hair hair-one" viewBox="0 0 160 160" aria-hidden="true">
+        <path stroke-width=".85" d="M25 5 Q110 55 58 148"/>
+        <path stroke-width=".45" d="M48 22 Q108 76 90 137"/>
+        <path stroke-width=".65" d="M10 31 Q55 62 45 97"/>
+    </svg>
+
+    <div class="hero-copy">
+
+        <div class="eyebrow">
+            Inspired by Simba
+        </div>
+
+        <h1>
+            <span>Aksessuaar,</span>
+            <span>mis ei jää</span>
+            <span class="accent">märkamata.</span>
+        </h1>
+
+        <a class="small-link" href="#tooted">
+            Avasta SOSNI <span>↓</span>
+        </a>
+
     </div>
 
-    <section class="story" id="meist">
-        <div class="label">01 — Meie lugu</div>
+    <div class="hero-media">
 
-        <h2>Behind the name.</h2>
+        <img class="poster"
+             src="hero.webp"
+             alt="SOSNI juukseaksessuaar">
+
+        <video id="heroVideo"
+               muted
+               loop
+               playsinline
+               preload="none"
+               aria-label="SOSNI kollektsiooni video">
+            <source src="video.mp4" type="video/mp4">
+        </video>
+
+        <button id="videoControl"
+                class="video-control"
+                type="button"
+                hidden>
+            PAUS
+        </button>
+
+        <div class="media-caption">
+            SOSNI — 01
+        </div>
+
+    </div>
+
+    <svg class="hair hair-two" viewBox="0 0 180 130" aria-hidden="true">
+        <path stroke-width=".7" d="M5 10 Q110 8 155 118"/>
+        <path stroke-width=".45" d="M36 5 Q143 31 169 89"/>
+    </svg>
+
+</section>
+
+<!-- LIIKUV TUNNUSLAUSE -->
+
+<div class="signature" aria-hidden="true">
+    <div class="signature-track">
+        <span>Aksessuaar, mis ei jää märkamata</span><i></i>
+        <span>Inspired by Simba</span><i></i>
+        <span>Aksessuaar, mis ei jää märkamata</span><i></i>
+        <span>Inspired by Simba</span><i></i>
+    </div>
+</div>
+
+<!-- TOOTED -->
+
+<section class="collection" id="tooted">
+
+    <div class="section-number reveal">
+        01 / SOSNI
+    </div>
+
+    <h2 class="collection-heading reveal">
+        Väike detail.<br>
+        Suur iseloom.
+    </h2>
+
+    <div class="collection-layout">
+
+        <figure class="reveal">
+            <div class="photo photo-one">
+                <img src="collection1.webp"
+                     alt="SOSNI juukseaksessuaar"
+                     loading="lazy">
+            </div>
+
+            <figcaption class="photo-label">
+                <span>SOSNI</span>
+                <span>01</span>
+            </figcaption>
+        </figure>
+
+        <figure class="photo-two reveal delay">
+            <div class="photo">
+                <img src="collection2.webp"
+                     alt="SOSNI aksessuaarid"
+                     loading="lazy">
+            </div>
+
+            <figcaption class="photo-label">
+                <span>SOSNI</span>
+                <span>02</span>
+            </figcaption>
+        </figure>
+
+    </div>
+
+    <p class="collection-note reveal">
+        Mõnikord piisab ühest detailist.
+    </p>
+
+</section>
+
+<!-- SIMBA LUGU -->
+
+<section class="story" id="lugu">
+
+    <svg class="hair hair-three" viewBox="0 0 190 190" aria-hidden="true">
+        <path stroke-width=".7" d="M10 30 Q165 20 110 175"/>
+        <path stroke-width=".4" d="M35 10 Q180 90 170 150"/>
+    </svg>
+
+    <div class="story-image reveal">
+        <img src="simba.webp"
+             alt="Simba, SOSNI inspiratsioon"
+             loading="lazy">
+    </div>
+
+    <div class="reveal delay">
+
+        <div class="section-number">
+            02 / The inspiration
+        </div>
+
+        <h2>It started<br>with Simba.</h2>
 
         <p>
-            SOSNI lugu on alles algamas.
-            Peagi jagame siin rohkem oma brändist,
-            inspiratsioonist ja loomingust.
+            SOSNI on inspireeritud minu kassist Simbast.
+            Temast sai alguse bränd, mille keskmes on
+            pehmus ja iseloom.
         </p>
-    </section>
 
-    <section class="collection" id="tooted">
-        <div class="label">02 — Kollektsioon</div>
+    </div>
 
-        <h2>Selected pieces.</h2>
+</section>
 
-        <div class="products">
-            <div>
-                <div class="product-image">
-                    <span>COMING SOON</span>
-                </div>
-                <div class="product-name">
-                    SOSNI / 001
-                </div>
+<!-- PAKEND -->
+
+<section class="packaging">
+
+    <div class="packaging-intro reveal">
+
+        <div>
+            <div class="section-number">
+                03 / The packaging
             </div>
 
-            <div>
-                <div class="product-image">
-                    <span>COMING SOON</span>
-                </div>
-                <div class="product-name">
-                    SOSNI / 002
-                </div>
-            </div>
+            <h2>Kaunis ka väljast.</h2>
         </div>
-    </section>
 
-    <section class="contact" id="kontakt">
-        <div class="label">03 — Kontakt</div>
-        <h2>Let's connect.</h2>
-        <p>More coming soon.</p>
-    </section>
+        <p>
+            Must ja valge.
+            Lihtsus, milles iga detail loeb.
+        </p>
+
+    </div>
+
+    <div class="packaging-images">
+
+        <figure class="reveal">
+            <div class="photo">
+                <img src="packaging-white.webp"
+                     alt="SOSNI valge pakend"
+                     loading="lazy">
+            </div>
+
+            <figcaption class="photo-label">
+                <span>White edition</span>
+            </figcaption>
+        </figure>
+
+        <figure class="reveal delay">
+            <div class="photo">
+                <img src="packaging-black.webp"
+                     alt="SOSNI must pakend"
+                     loading="lazy">
+            </div>
+
+            <figcaption class="photo-label">
+                <span>Black edition</span>
+            </figcaption>
+        </figure>
+
+    </div>
+
+</section>
 
 </main>
 
-<footer>
-    <span>© 2026 SOSNI</span>
-    <span>BYSOSNI.COM</span>
+<!-- FOOTER -->
+
+<footer id="kontakt">
+
+    <div class="eyebrow">
+        04 / Kontakt
+    </div>
+
+    <h2 class="reveal">
+        Aksessuaar, mis ei jää märkamata.
+    </h2>
+
+    <!-- Lisa siia hiljem Instagrami ja e-posti lingid -->
+
+    <img class="footer-logo reveal"
+         src="logo.webp"
+         alt="SOSNI">
+
+    <div class="footer-bottom">
+        <span>© 2026 SOSNI</span>
+        <span>Inspired by Simba</span>
+        <a href="#avaleht">Tagasi üles ↑</a>
+    </div>
+
 </footer>
+
+<script>
+
+// Kerimisel ilmuvad elemendid
+
+if ('IntersectionObserver' in window) {
+
+    document.documentElement.classList.add('js');
+
+    const observer = new IntersectionObserver(
+        entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        },
+        { threshold: 0.12 }
+    );
+
+    document.querySelectorAll('.reveal')
+        .forEach(element => observer.observe(element));
+}
+
+// Õrn karvamotiivide liikumine
+
+const reducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+);
+
+const hairs = document.querySelectorAll('.hair');
+
+let ticking = false;
+
+window.addEventListener('scroll', () => {
+
+    if (reducedMotion.matches || ticking) return;
+
+    ticking = true;
+
+    requestAnimationFrame(() => {
+
+        hairs.forEach((hair, index) => {
+            const position = hair.parentElement.getBoundingClientRect();
+
+            const movement = Math.max(
+                -65,
+                Math.min(65, position.top * -.09)
+            );
+
+            hair.style.translate =
+                `0px ${movement * (index % 2 ? -1 : 1)}px`;
+        });
+
+        ticking = false;
+    });
+
+}, { passive: true });
+
+// Video käivitamine ja paus
+
+const video = document.getElementById('heroVideo');
+const control = document.getElementById('videoControl');
+
+video.addEventListener('loadeddata', () => {
+
+    control.hidden = false;
+
+    if (!reducedMotion.matches) {
+        video.play().catch(() => {});
+    }
+});
+
+video.addEventListener('playing', () => {
+    video.classList.add('ready');
+    control.textContent = 'PAUS';
+});
+
+video.addEventListener('pause', () => {
+    control.textContent = 'ESITA';
+});
+
+control.addEventListener('click', () => {
+    if (video.paused) {
+        video.play().catch(() => {});
+    } else {
+        video.pause();
+    }
+});
+
+video.load();
+
+</script>
 
 </body>
 </html>
-
