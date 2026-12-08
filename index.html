@@ -1033,7 +1033,101 @@ body.lightbox-open {
         transform: none;
     }
 }
+/* SIMBA ANIMATSIOONID */
 
+.story {
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.story > .reveal {
+    position: relative;
+    z-index: 6;
+}
+
+.simba-peek {
+    position: absolute;
+    right: -40px;
+    top: 50%;
+    width: clamp(100px, 23vw, 350px);
+    z-index: 5;
+    opacity: 0;
+    transform: translate(110%, -50%) rotate(-12deg);
+    transition: transform 1.6s cubic-bezier(.2,.7,.2,1),
+                opacity 1s ease;
+    pointer-events: none;
+}
+
+.story.simba-visible .simba-peek {
+    opacity: 1;
+    transform: translate(0, -50%) rotate(-12deg);
+}
+
+.simba-portrait {
+    position: relative;
+    width: 180px;
+    margin: 45px auto 25px;
+}
+
+.simba-portrait img {
+    width: 100%;
+    transition: transform .6s ease;
+}
+
+.story-details[open] .simba-portrait {
+    animation: simbaAppear 1s ease both;
+}
+
+.simba-portrait:hover img {
+    transform: rotate(8deg);
+}
+
+.simba-caption {
+    margin-top: 20px;
+    font-size: 13px;
+    letter-spacing: .12em;
+}
+
+.simba-role {
+    margin-top: 10px;
+    font-size: 11px;
+    line-height: 1.8;
+    color: #777;
+}
+
+@keyframes simbaAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px) rotate(-8deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) rotate(0);
+    }
+}
+
+@media (max-width: 760px) {
+    .simba-peek {
+        width: 115px;
+        right: -22px;
+        top: 65px;
+    }
+
+    .story {
+        padding-top: 165px;
+    }
+
+    .simba-portrait {
+        width: 150px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .simba-peek {
+        transition: none;
+    }
+}
 </style>
 </head>
 
@@ -1249,7 +1343,10 @@ body.lightbox-open {
 <!-- SIMBA LUGU -->
 
 <section class="story" id="lugu">
-
+<img class="simba-peek"
+     src="images/simba%20peek.png"
+     alt="Piiluv Simba"
+     loading="lazy">
     <svg class="hair hair-four"
          viewBox="0 0 160 160"
          aria-hidden="true">
@@ -1291,7 +1388,22 @@ body.lightbox-open {
             </summary>
 
             <div class="full-story">
+<figure class="simba-portrait">
 
+    <img src="images/simba_pahvik.png"
+         alt="Simba sinise pahvikuga"
+         loading="lazy">
+
+    <div class="simba-caption">
+        Simba ehk Sosni
+    </div>
+
+    <div class="simba-role">
+        Brändi inspiratsioon ja
+        õmblustööde järelevaataja.
+    </div>
+
+</figure>
                 <p>
                     SOSNI lugu sai alguse 2024. aastal,
                     kui otsustasin ühe oma esimese
@@ -2091,6 +2203,36 @@ document.addEventListener('visibilitychange', () => {
 });
 
 </script>
+<script>
 
+const simbaSection = document.getElementById('lugu');
+
+if ('IntersectionObserver' in window) {
+
+    const simbaObserver = new IntersectionObserver(
+        entries => {
+
+            entries.forEach(entry => {
+
+                simbaSection.classList.toggle(
+                    'simba-visible',
+                    entry.isIntersecting
+                );
+
+            });
+
+        },
+        { threshold: 0.1 }
+    );
+
+    simbaObserver.observe(simbaSection);
+
+} else {
+
+    simbaSection.classList.add('simba-visible');
+
+}
+
+</script>
 </body>
 </html>
