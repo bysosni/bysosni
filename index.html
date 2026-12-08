@@ -8,7 +8,7 @@
 
 <title>SOSNI — Aksessuaar, mis ei jää märkamata.</title>
 
-<meta name="description" content="SOSNI juukseaksessuaarid. Salu, Sammal, Säde, Sula, Süsi ja Savi. Inspireeritud Simbast.">
+<meta name="description" content="SOSNI käsitsi õmmeldud satiinist pahvikud. Puhevil nagu Simba.">
 <meta name="theme-color" content="#ffffff">
 
 <meta property="og:title" content="SOSNI">
@@ -57,7 +57,7 @@ a {
     text-decoration: none;
 }
 
-button {
+button, summary {
     font: inherit;
     cursor: pointer;
 }
@@ -145,7 +145,7 @@ nav a:hover {
     opacity: .65;
 }
 
-/* TÄISEKRAANI VIDEO */
+/* AVALEHE VIDEO */
 
 .hero {
     position: relative;
@@ -163,7 +163,7 @@ nav a:hover {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center;
+    object-position: center 35%;
 }
 
 .hero-video {
@@ -202,10 +202,6 @@ nav a:hover {
     pointer-events: none;
 }
 
-.hero-copy a {
-    pointer-events: auto;
-}
-
 .hero-copy .logo {
     font-size: clamp(70px, 17vw, 260px);
     margin-bottom: 30px;
@@ -217,19 +213,6 @@ nav a:hover {
     font-weight: 400;
     letter-spacing: .221em;
     line-height: 2;
-}
-
-.hero-shop {
-    margin-top: 45px;
-    padding-bottom: 9px;
-    border-bottom: 1px solid white;
-    font-size: 10px;
-    letter-spacing: .221em;
-    transition: opacity .3s;
-}
-
-.hero-shop:hover {
-    opacity: .65;
 }
 
 .scroll-down {
@@ -254,12 +237,8 @@ nav a:hover {
 }
 
 @keyframes arrowMove {
-    0%, 100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(7px);
-    }
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(7px); }
 }
 
 .video-control {
@@ -311,7 +290,7 @@ nav a:hover {
 
 .hair-three {
     width: 180px;
-    bottom: 10%;
+    bottom: 5%;
     left: 45%;
     transform: rotate(45deg);
 }
@@ -335,11 +314,44 @@ nav a:hover {
     top: 10%;
 }
 
-/* KOLLEKTSIOON */
+/* PAHVIKU TUTVUSTUS */
+
+.introduction {
+    position: relative;
+    padding: 130px 12% 80px;
+    text-align: center;
+}
+
+.introduction h2 {
+    font-size: clamp(65px, 10vw, 140px);
+    margin-bottom: 15px;
+}
+
+.introduction .subtitle {
+    font-family: "Radley", Georgia, serif;
+    font-style: italic;
+    font-size: clamp(24px, 3vw, 40px);
+    color: var(--ginger);
+    margin-bottom: 35px;
+}
+
+.introduction .description {
+    max-width: 580px;
+    margin: 0 auto;
+    font-size: 14px;
+    line-height: 2.2;
+    letter-spacing: .065em;
+}
+
+.introduction .description p + p {
+    margin-top: 18px;
+}
+
+/* VÄRVID */
 
 .collection {
     position: relative;
-    padding: 100px 0 120px;
+    padding: 60px 0 90px;
 }
 
 .collection-intro {
@@ -350,13 +362,6 @@ nav a:hover {
 
 .collection-intro h2 {
     font-size: clamp(42px, 7vw, 110px);
-}
-
-.collection-intro p {
-    margin-top: 25px;
-    font-size: 11px;
-    letter-spacing: .221em;
-    line-height: 1.8;
 }
 
 .gallery {
@@ -482,25 +487,59 @@ figcaption {
     color: #777;
 }
 
-.collection-bottom {
-    margin-top: 65px;
-    text-align: center;
+/* MATERJAL JA HOOLDUS */
+
+.product-details {
+    position: relative;
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 0 30px 100px;
 }
 
-.text-link {
-    display: inline-block;
-    font-size: 11px;
+.product-details details {
+    border-top: 1px solid #d5d5d5;
+}
+
+.product-details details:last-child {
+    border-bottom: 1px solid #d5d5d5;
+}
+
+.product-details summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 25px 0;
+    font-size: 12px;
     letter-spacing: .18em;
-    border-bottom: 1px solid currentColor;
-    padding-bottom: 10px;
-    transition: color .3s;
+    text-transform: uppercase;
 }
 
-.text-link:hover {
+summary::-webkit-details-marker {
+    display: none;
+}
+
+.product-details summary::after {
+    content: "+";
+    font-size: 23px;
+    font-weight: 300;
     color: var(--ginger);
 }
 
-/* SIMBA LUGU */
+.product-details details[open] summary::after {
+    content: "−";
+}
+
+.product-details details p {
+    padding: 0 30px 25px 0;
+    font-size: 13px;
+    line-height: 2;
+    letter-spacing: .06em;
+    animation: fadeIn .5s ease;
+}
+
+/* SIMBA JA SOSNI LUGU */
 
 .story {
     position: relative;
@@ -524,6 +563,57 @@ figcaption {
     font-size: 14px;
     letter-spacing: .07em;
     line-height: 2.2;
+}
+
+.story-details {
+    max-width: 570px;
+    margin: 30px auto 0;
+}
+
+.story-details summary {
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--black);
+    font-size: 10px;
+    letter-spacing: .18em;
+    transition: color .3s;
+}
+
+.story-details summary:hover {
+    color: var(--ginger);
+}
+
+.story-details summary::after {
+    content: "+";
+    font-size: 18px;
+}
+
+.story-details[open] summary::after {
+    content: "−";
+}
+
+.story-details .label-close {
+    display: none;
+}
+
+.story-details[open] .label-close {
+    display: inline;
+}
+
+.story-details[open] .label-open {
+    display: none;
+}
+
+.full-story {
+    padding-top: 40px;
+    animation: fadeIn .7s ease;
+}
+
+.full-story p + p {
+    margin-top: 25px;
 }
 
 .simba-signature {
@@ -561,7 +651,7 @@ figcaption {
     transform: scale(1.025);
 }
 
-.packaging-image button.image-button {
+.packaging-image button {
     border: 0;
     padding: 0;
     background: transparent;
@@ -578,10 +668,6 @@ figcaption {
     letter-spacing: .08em;
     line-height: 2.1;
     max-width: 350px;
-}
-
-.packaging-copy .text-link {
-    margin-top: 30px;
 }
 
 /* MUST ALUMINE OSA */
@@ -676,7 +762,7 @@ footer .logo {
     transform: translateY(-4px);
 }
 
-/* SUURENDATUD FOTO */
+/* PILTIDE SUURENDAMINE */
 
 .lightbox {
     position: fixed;
@@ -751,7 +837,7 @@ body.lightbox-open {
     overflow: hidden;
 }
 
-/* KERIMISANIMATSIOONID */
+/* ANIMATSIOONID */
 
 .js .reveal {
     opacity: 0;
@@ -821,17 +907,16 @@ body.lightbox-open {
         line-height: 2;
     }
 
-    .hero-shop {
-        margin-top: 35px;
+    .introduction {
+        padding: 90px 9% 50px;
     }
 
-    .hero-video,
-    .hero-poster {
-        object-position: center;
+    .introduction .description {
+        font-size: 13px;
     }
 
     .collection {
-        padding: 80px 0 90px;
+        padding: 40px 0 70px;
     }
 
     .collection-intro {
@@ -878,6 +963,10 @@ body.lightbox-open {
         bottom: 5%;
     }
 
+    .product-details {
+        padding: 0 9% 65px;
+    }
+
     .story {
         padding: 100px 9% 120px;
     }
@@ -903,6 +992,9 @@ body.lightbox-open {
 
     .footer-bottom {
         font-size: 8px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px 25px;
     }
 
     .footer-links {
@@ -941,10 +1033,7 @@ body.lightbox-open {
         transform: none;
     }
 }
-.hero-video,
-.hero-poster {
-    object-position: center 50%;
-}
+
 </style>
 </head>
 
@@ -959,7 +1048,7 @@ body.lightbox-open {
     <a class="logo" href="#avaleht">SOSNI</a>
 
     <nav>
-        <a href="#kollektsioon">Kollektsioon</a>
+        <a href="#varvid">Värvid</a>
         <a href="#lugu">Meie lugu</a>
         <a href="#kontakt">Kontakt</a>
     </nav>
@@ -968,7 +1057,7 @@ body.lightbox-open {
 
 <main>
 
-<!-- TÄISEKRAANI VIDEO -->
+<!-- AVALEHT -->
 
 <section class="hero" id="avaleht">
 
@@ -984,10 +1073,11 @@ body.lightbox-open {
            loop
            playsinline
            preload="auto"
-           aria-label="SOSNI aksessuaar päikesevalguses">
+           aria-label="SOSNI pahvik päikesevalguses">
 
-       <source src="videos/sosni_video_.mp4"
-        type="video/mp4">
+        <source src="videos/sosni_video_.mp4"
+                type="video/mp4">
+
     </video>
 
     <div class="hero-shade"></div>
@@ -1001,20 +1091,11 @@ body.lightbox-open {
             märkamata.
         </h1>
 
-        <a class="hero-shop"
-           href="https://www.yaga.ee/sosni"
-           target="_blank"
-           rel="noopener noreferrer">
-
-            AVASTA YAGAS ↗
-
-        </a>
-
     </div>
 
     <a class="scroll-down"
-       href="#kollektsioon"
-       aria-label="Liigu kollektsiooni juurde">
+       href="#pahvik"
+       aria-label="Avasta SOSNI">
 
         <span>AVASTA</span>
 
@@ -1035,17 +1116,13 @@ body.lightbox-open {
             id="videoControl"
             aria-label="Esita video"
             type="button"
-            hidden>
-
-        ▶
-
-    </button>
+            hidden>▶</button>
 
 </section>
 
-<!-- KOLLEKTSIOON -->
+<!-- PAHVIK -->
 
-<section class="collection" id="kollektsioon">
+<section class="introduction" id="pahvik">
 
     <svg class="hair hair-one"
          viewBox="0 0 160 160"
@@ -1062,6 +1139,38 @@ body.lightbox-open {
 
     </svg>
 
+    <div class="reveal">
+
+        <h2>Pahvik.</h2>
+
+        <div class="subtitle">
+            Puhevil nagu Simba.
+        </div>
+
+        <div class="description">
+
+            <p>
+                Meile meeldib oma scrunchie’sid kutsuda
+                pahvikuteks. Puhevil nagu Simba,
+                kellest kogu SOSNI on inspireeritud.
+            </p>
+
+            <p>
+                Iga pahvik on hoolikalt õmmeldud
+                pehmest ja siidiselt siledast satiinkangast,
+                et lisada igale soengule pisut luksust
+                ja natuke rõõmu.
+            </p>
+
+            <p>
+                Õrn juustele, pehme puudutusele
+                ja pilkupüüdev välimuselt.
+            </p>
+
+        </div>
+
+    </div>
+
     <svg class="hair hair-two"
          viewBox="0 0 180 130"
          aria-hidden="true">
@@ -1074,28 +1183,25 @@ body.lightbox-open {
 
     </svg>
 
+</section>
+
+<!-- VÄRVID -->
+
+<section class="collection" id="varvid">
+
     <div class="collection-intro reveal">
-
-        <h2>Kollektsioon.</h2>
-
-        <p>Kuus tooni. Igaühel oma iseloom.</p>
-
+        <h2>Värvid.</h2>
     </div>
 
     <div class="gallery" id="productGallery"></div>
 
-    <div class="collection-bottom reveal">
-
-        <a class="text-link"
-           href="https://www.yaga.ee/sosni"
-           target="_blank"
-           rel="noopener noreferrer">
-
-            VAATA KOGU VALIKUT YAGAS ↗
-
-        </a>
-
-    </div>
+    <noscript>
+        <p style="text-align:center">
+            <a href="https://www.yaga.ee/sosni">
+                Vaata SOSNI pahvikuid Yagas.
+            </a>
+        </p>
+    </noscript>
 
     <svg class="hair hair-three"
          viewBox="0 0 190 190"
@@ -1108,6 +1214,35 @@ body.lightbox-open {
               d="M35 10 Q180 90 170 150"/>
 
     </svg>
+
+</section>
+
+<!-- MATERJAL JA HOOLDUS -->
+
+<section class="product-details reveal"
+         aria-label="Pahvikute materjal ja hooldus">
+
+    <details>
+
+        <summary>Materjal</summary>
+
+        <p>
+            Pehme ja siidiselt sile satiinkangas,
+            mis on juustele õrn ja vastupidav.
+        </p>
+
+    </details>
+
+    <details>
+
+        <summary>Hooldus</summary>
+
+        <p>
+            Soovitatav on õrn käsipesu.
+            Lase pahvikul loomulikult kuivada.
+        </p>
+
+    </details>
 
 </section>
 
@@ -1139,10 +1274,62 @@ body.lightbox-open {
         <h2>Simbast.</h2>
 
         <p>
-            SOSNI on inspireeritud minu kassist Simbast.
-            Tema pehmus, iseloom ja kohalolu
-            on osa SOSNI sünniloost.
+            Üks väike kohev kiisu
+            ja üks lihtne õmblusprojekt.
         </p>
+
+        <details class="story-details">
+
+            <summary>
+                <span class="label-open">
+                    LOE SOSNI LUGU
+                </span>
+
+                <span class="label-close">
+                    SULGE LUGU
+                </span>
+            </summary>
+
+            <div class="full-story">
+
+                <p>
+                    SOSNI lugu sai alguse 2024. aastal,
+                    kui otsustasin ühe oma esimese
+                    õmblusprojektina valmistada endale
+                    suure ja koheva juuksekummi.
+                    See meeldis ka paljudele mu
+                    tuttavatele ning ühest lihtsast
+                    ideest kasvas tasapisi välja
+                    oma bränd.
+                </p>
+
+                <p>
+                    Simba on minu väike kohev kass
+                    ja truu seltsiline õmblemise ajal.
+                    Nagu lemmikloomadel ikka,
+                    on ka temal rohkem hüüdnimesid,
+                    kui kokku lugeda jõuab.
+                    Üks neist on Sosni.
+                </p>
+
+                <p>
+                    Õmblen kõik pahvikud ise.
+                    Nende nimed – Salu, Sammal,
+                    Säde, Sula, Süsi ja Savi –
+                    on inspireeritud Eesti loodusest
+                    ning algavad S-tähega,
+                    täpselt nagu Simba ja SOSNI.
+                </p>
+
+                <p>
+                    Ja mis oleks üks kassist
+                    inspireeritud bränd ilma mõne
+                    oranži kassikarvata?
+                </p>
+
+            </div>
+
+        </details>
 
         <div class="simba-signature">
             Simba
@@ -1182,8 +1369,8 @@ body.lightbox-open {
 
     <div class="packaging-image reveal">
 
-        <button class="image-button"
-                id="packageZoom"
+        <button id="packageZoom"
+                type="button"
                 aria-label="Vaata SOSNI kinkekotti suurelt">
 
             <img id="packageImage"
@@ -1207,15 +1394,6 @@ body.lightbox-open {
             Läbimõeldud detailid ka kinkimiseks.
         </p>
 
-        <a class="text-link"
-           href="https://www.yaga.ee/sosni"
-           target="_blank"
-           rel="noopener noreferrer">
-
-            AVASTA YAGAS ↗
-
-        </a>
-
     </div>
 
 </section>
@@ -1229,10 +1407,8 @@ body.lightbox-open {
     <div class="logo reveal">SOSNI</div>
 
     <p class="footer-slogan">
-
         Aksessuaar, mis ei jää<br>
         märkamata.
-
     </p>
 
     <h2 class="shop-title reveal">
@@ -1261,7 +1437,7 @@ body.lightbox-open {
 
     <div class="footer-bottom">
         <span>© 2026 SOSNI</span>
-        <span>Inspireeritud Simbast</span>
+        <span>Õmmeldud minu poolt. Inspireeritud Simbast.</span>
         <span>BYSOSNI.COM</span>
     </div>
 
@@ -1295,33 +1471,20 @@ body.lightbox-open {
 
     <button class="lightbox-close"
             id="lightboxClose"
-            aria-label="Sulge foto">
-
-        ×
-
-    </button>
+            aria-label="Sulge foto">×</button>
 
     <button class="lightbox-prev"
             id="lightboxPrev"
-            aria-label="Eelmine foto">
-
-        ←
-
-    </button>
+            aria-label="Eelmine foto">←</button>
 
     <img id="lightboxImage" alt="">
 
     <div class="lightbox-caption"
-         id="lightboxCaption">
-    </div>
+         id="lightboxCaption"></div>
 
     <button class="lightbox-next"
             id="lightboxNext"
-            aria-label="Järgmine foto">
-
-        →
-
-    </button>
+            aria-label="Järgmine foto">→</button>
 
 </dialog>
 
@@ -1333,7 +1496,7 @@ const reducedMotion = window.matchMedia(
 
 const shopUrl = 'https://www.yaga.ee/sosni';
 
-// TOODETE NIMED JA PILTIDE AADRESSID
+// TOOTED
 
 const products = [
 
@@ -1386,7 +1549,7 @@ const products = [
 
 ];
 
-// VARUAADRESSID PILTIDE LAADIMISEKS
+// PILTIDE VARUAADRESSID
 
 function addImageFallback(image, alternatives) {
 
@@ -1405,16 +1568,19 @@ function addImageFallback(image, alternatives) {
 
     image.addEventListener('error', tryNext);
 
-    if (image.complete && !image.naturalWidth) {
+    if (image.getAttribute('src') &&
+        image.complete &&
+        !image.naturalWidth) {
+
         tryNext();
+
     }
 
 }
 
-// TOOTEGALERII LOOMINE
+// TOOTEGALERII
 
 const gallery = document.getElementById('productGallery');
-
 const galleryPhotos = [];
 
 products.forEach((product, index) => {
@@ -1478,7 +1644,7 @@ products.forEach((product, index) => {
                href="${shopUrl}"
                target="_blank"
                rel="noopener noreferrer"
-               aria-label="Vaata Yagas">
+               aria-label="Vaata ${product.name} Yagas">
 
                 ↗
 
@@ -1515,15 +1681,10 @@ products.forEach((product, index) => {
 const poster = document.getElementById('heroPoster');
 
 addImageFallback(poster, [
-
     'images/sosni_s%C3%A4de_kotiga.jpg',
-
     'images/sosni_sa%CC%88de_kotiga.jpg',
-
     'images/sosni_sade.jpg',
-
     'images/sosni_savi.jpg'
-
 ]);
 
 // KINKEKOTI PILT
@@ -1605,24 +1766,16 @@ function openLightbox(index, button) {
 }
 
 document.getElementById('lightboxClose')
-    .addEventListener('click', () => {
-
-        lightbox.close();
-
-    });
+    .addEventListener('click', () => lightbox.close());
 
 document.getElementById('lightboxPrev')
     .addEventListener('click', () => {
-
         displayImage(currentImage - 1);
-
     });
 
 document.getElementById('lightboxNext')
     .addEventListener('click', () => {
-
         displayImage(currentImage + 1);
-
     });
 
 lightbox.addEventListener('click', event => {
@@ -1661,7 +1814,7 @@ lightbox.addEventListener('close', () => {
 
 });
 
-// SÕRMEGA PILTIDE VAHETAMINE TELEFONIS
+// SÕRMEGA PILTIDE VAHETAMINE
 
 let touchStart = 0;
 
@@ -1686,7 +1839,7 @@ lightbox.addEventListener('touchend', event => {
 
 }, { passive: true });
 
-// KERIMISEL ILMUVAD FOTOD JA TEKSTID
+// KERIMISANIMATSIOONID
 
 if ('IntersectionObserver' in window) {
 
@@ -1700,7 +1853,6 @@ if ('IntersectionObserver' in window) {
                 if (entry.isIntersecting) {
 
                     entry.target.classList.add('visible');
-
                     observer.unobserve(entry.target);
 
                 }
@@ -1716,12 +1868,10 @@ if ('IntersectionObserver' in window) {
 
 }
 
-// LIIKUVAD KASSIKARVAD JA KERIMISINDIKAATOR
+// KASSIKARVAD, KERIMISINDIKAATOR JA ÜLESNOOL
 
 const hairs = document.querySelectorAll('.hair');
-
 const progress = document.getElementById('progress');
-
 const topButton = document.getElementById('backToTop');
 
 let ticking = false;
@@ -1735,13 +1885,10 @@ function updateScroll() {
         window.innerHeight;
 
     const percentage = totalHeight > 0
-
         ? (scrollTop / totalHeight) * 100
-
         : 0;
 
     progress.style.width =
-
         Math.max(0, Math.min(100, percentage)) + '%';
 
     topButton.classList.toggle(
@@ -1762,7 +1909,6 @@ function updateScroll() {
             );
 
             hair.style.translate =
-
                 `0px ${movement * (index % 2 ? -1 : 1)}px`;
 
         });
@@ -1778,7 +1924,6 @@ window.addEventListener('scroll', () => {
     if (!ticking) {
 
         ticking = true;
-
         requestAnimationFrame(updateScroll);
 
     }
@@ -1786,21 +1931,24 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 
 window.addEventListener('resize', updateScroll);
-
 window.addEventListener('load', updateScroll);
+
+document.querySelectorAll('details')
+    .forEach(detail => {
+
+        detail.addEventListener('toggle', updateScroll);
+
+    });
 
 updateScroll();
 
 topButton.addEventListener('click', () => {
 
     window.scrollTo({
-
         top: 0,
-
         behavior: reducedMotion.matches
             ? 'auto'
             : 'smooth'
-
     });
 
 });
@@ -1808,9 +1956,7 @@ topButton.addEventListener('click', () => {
 // AVALEHE VIDEO
 
 const video = document.getElementById('heroVideo');
-
-const videoControl =
-    document.getElementById('videoControl');
+const videoControl = document.getElementById('videoControl');
 
 let manuallyPaused = false;
 let videoFailed = false;
@@ -1823,7 +1969,7 @@ function playHeroVideo() {
 
     video.play().catch(() => {
 
-        videoControl.hidden = false;
+        videoControl.hidden = videoFailed;
 
     });
 
@@ -1834,7 +1980,6 @@ function videoFallback() {
     videoFailed = true;
 
     video.classList.remove('ready');
-
     videoControl.hidden = true;
 
 }
@@ -1850,12 +1995,15 @@ video.addEventListener('loadedmetadata', () => {
 
 });
 
+if (video.readyState >= 1 && !videoFailed) {
+    videoControl.hidden = false;
+}
+
 video.addEventListener('playing', () => {
 
     video.classList.add('ready');
 
     videoControl.hidden = false;
-
     videoControl.textContent = 'Ⅱ';
 
     videoControl.setAttribute(
@@ -1879,13 +2027,11 @@ videoControl.addEventListener('click', () => {
     if (video.paused) {
 
         manuallyPaused = false;
-
         playHeroVideo();
 
     } else {
 
         manuallyPaused = true;
-
         video.pause();
 
     }
@@ -1893,12 +2039,8 @@ videoControl.addEventListener('click', () => {
 });
 
 if (!reducedMotion.matches) {
-
     playHeroVideo();
-
 }
-
-// Video peatub, kui külastaja kerib edasi.
 
 if ('IntersectionObserver' in window) {
 
@@ -1938,11 +2080,8 @@ document.addEventListener('visibilitychange', () => {
         video.pause();
 
     } else if (
-
         !reducedMotion.matches &&
-
         window.scrollY < window.innerHeight * .8
-
     ) {
 
         playHeroVideo();
