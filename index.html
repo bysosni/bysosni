@@ -7,18 +7,20 @@
 
 <title>SOSNI — Aksessuaar, mis ei jää märkamata.</title>
 
-<meta name="description"
-content="SOSNI. Aksessuaar, mis ei jää märkamata. Inspireeritud Simbast.">
+<meta name="description" content="SOSNI — aksessuaar, mis ei jää märkamata. Inspireeritud Simbast.">
+<meta name="theme-color" content="#ffffff">
 
-<link href="https://fonts.googleapis.com/css2?family=Radley&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Radley:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 
 <style>
 
 :root {
     --white: #ffffff;
-    --black: #171717;
+    --black: #151515;
     --ginger: #bb6935;
-    --cream: #f5f0e9;
+    --cream: #f4eee7;
 }
 
 * {
@@ -44,14 +46,19 @@ a {
     text-decoration: none;
 }
 
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
 img, video {
     display: block;
     width: 100%;
 }
 
 ::selection {
-    background: #e7b994;
-    color: #171717;
+    background: #e8ba98;
+    color: black;
 }
 
 .logo {
@@ -61,6 +68,33 @@ img, video {
     line-height: 1;
 }
 
+h2 {
+    font-family: "Radley", Georgia, serif;
+    font-size: clamp(40px, 6vw, 92px);
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: .221em;
+    text-transform: uppercase;
+}
+
+.zoomable {
+    cursor: zoom-in;
+}
+
+.image-button {
+    display: block;
+    width: 100%;
+    border: 0;
+    padding: 0;
+    background: transparent;
+}
+
+/* MENÜÜ */
+
 header {
     display: flex;
     align-items: center;
@@ -69,11 +103,12 @@ header {
 }
 
 header .logo {
-    font-size: 34px;
+    font-size: 32px;
 }
 
 nav {
     display: flex;
+    align-items: center;
     gap: 30px;
 }
 
@@ -81,6 +116,7 @@ nav a {
     font-size: 10px;
     letter-spacing: .221em;
     text-transform: uppercase;
+    transition: color .3s;
 }
 
 nav a:hover {
@@ -94,34 +130,29 @@ nav a:hover {
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: center;
-    min-height: 85svh;
     margin: 0 5%;
+    min-height: 82svh;
     border: 1px solid var(--black);
 }
 
 .hero-copy {
     position: relative;
-    padding: 70px 8%;
     z-index: 3;
     text-align: center;
+    padding: 80px 8%;
+    animation: enter 1.3s ease both;
 }
 
 .hero-copy .logo {
-    font-size: clamp(55px, 8vw, 135px);
+    font-size: clamp(55px, 8vw, 140px);
     margin-bottom: 35px;
 }
 
 .hero h1 {
-    font-size: clamp(15px, 1.65vw, 25px);
+    font-size: clamp(14px, 1.5vw, 23px);
     font-weight: 400;
-    line-height: 1.9;
     letter-spacing: .221em;
-}
-
-.eyebrow {
-    font-size: 10px;
-    letter-spacing: .221em;
-    text-transform: uppercase;
+    line-height: 1.95;
 }
 
 .hero-copy .eyebrow {
@@ -131,60 +162,46 @@ nav a:hover {
 .discover {
     display: inline-block;
     margin-top: 45px;
-    font-size: 10px;
-    letter-spacing: .221em;
     padding-bottom: 8px;
     border-bottom: 1px solid;
+    font-size: 10px;
+    letter-spacing: .221em;
+    transition: color .3s;
+}
+
+.discover:hover {
+    color: var(--ginger);
 }
 
 .hero-media {
-    height: 85svh;
-    min-height: 500px;
-    position: relative;
+    height: 82svh;
+    min-height: 480px;
     overflow: hidden;
-    border-left: 1px solid var(--black);
+    border-left: 1px solid black;
     background: var(--cream);
 }
 
-.hero-media img,
-.hero-media video {
-    position: absolute;
-    inset: 0;
+.hero-media .image-button {
+    height: 100%;
+}
+
+.hero-media img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform 1.4s ease;
 }
 
-.hero-media video {
-    opacity: 0;
-    transition: opacity .8s;
+.hero-media:hover img {
+    transform: scale(1.025);
 }
 
-.hero-media video.ready {
-    opacity: 1;
-}
-
-.video-control {
-    position: absolute;
-    bottom: 20px;
-    right: 20px;
-    background: rgba(0,0,0,.4);
-    color: white;
-    padding: 10px 15px;
-    border: 1px solid white;
-    font: inherit;
-    font-size: 10px;
-    letter-spacing: .15em;
-    cursor: pointer;
-    z-index: 5;
-}
-
-/* SIMBA KARVAD */
+/* SIMBA ORANŽID KARVAD */
 
 .hair {
     position: absolute;
-    pointer-events: none;
     z-index: 4;
+    pointer-events: none;
     overflow: visible;
 }
 
@@ -220,13 +237,19 @@ nav a:hover {
     bottom: 10%;
 }
 
-/* LIIKUV TEKST */
+.hair-five {
+    width: 145px;
+    right: 5%;
+    top: 15%;
+}
+
+/* LIIKUV TUNNUSLAUSE */
 
 .ribbon {
     overflow: hidden;
     padding: 28px 0;
-    border-bottom: 1px solid #ddd;
     margin-top: 20px;
+    border-bottom: 1px solid #dedede;
 }
 
 .ribbon-track {
@@ -243,7 +266,7 @@ nav a:hover {
 }
 
 .ribbon span {
-    font-size: 12px;
+    font-size: 11px;
     letter-spacing: .221em;
 }
 
@@ -254,43 +277,47 @@ nav a:hover {
     border-radius: 50%;
 }
 
+.ribbon:hover .ribbon-track,
+.ribbon:focus-within .ribbon-track,
+.ribbon.paused .ribbon-track {
+    animation-play-state: paused;
+}
+
+.ribbon-control {
+    display: block;
+    margin: 12px auto 0;
+    border: 0;
+    background: transparent;
+    font-size: 9px;
+    letter-spacing: .15em;
+}
+
 @keyframes marquee {
     to {
         transform: translateX(-50%);
     }
 }
 
-/* TOOTED */
+/* COLLECTION */
 
 .collection {
     position: relative;
-    padding: 120px 8%;
+    padding: 110px 8%;
 }
 
-.section-number {
-    font-size: 10px;
-    letter-spacing: .221em;
-    text-transform: uppercase;
+.collection-heading {
+    text-align: center;
+    margin-bottom: 65px;
+}
+
+.collection-heading .eyebrow {
     margin-bottom: 25px;
 }
 
-h2 {
-    font-family: "Radley", Georgia, serif;
-    font-size: clamp(42px, 6vw, 100px);
-    font-weight: 400;
-    line-height: 1.05;
-    letter-spacing: .015em;
-}
-
-.collection-header {
-    margin-bottom: 85px;
-}
-
-.collection-layout {
+.collection-grid {
     display: grid;
-    grid-template-columns: 1fr .75fr;
-    column-gap: 13%;
-    row-gap: 90px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 55px 25px;
     align-items: start;
 }
 
@@ -298,156 +325,254 @@ figure {
     margin: 0;
 }
 
-.photo {
-    overflow: hidden;
-    background: #f5f3ef;
+.product:nth-child(3n+2) {
+    margin-top: 55px;
 }
 
-.photo img {
-    width: 100%;
+.product-image {
+    overflow: hidden;
+    background: #f5f2ee;
+}
+
+.product-image img {
     aspect-ratio: 4 / 5;
     object-fit: cover;
-    transition: transform 1.2s ease;
+    transition: transform 1s ease;
 }
 
-.photo:hover img {
-    transform: scale(1.045);
-}
-
-.offset {
-    margin-top: 150px;
+.product-image:hover img {
+    transform: scale(1.06);
 }
 
 figcaption {
-    margin-top: 15px;
     display: flex;
     justify-content: space-between;
-    gap: 10px;
-    font-size: 10px;
+    align-items: center;
+    margin-top: 16px;
+    font-size: 11px;
     letter-spacing: .221em;
     text-transform: uppercase;
 }
 
-/* ELUSTIILIFOTO */
-
-.editorial {
-    position: relative;
-    margin: 0 5% 110px;
-    display: grid;
-    grid-template-columns: 1fr .7fr;
-    border: 1px solid var(--black);
-    align-items: center;
+.image-number {
+    font-size: 9px;
+    color: #777;
 }
 
-.editorial img {
-    min-height: 450px;
-    height: 70vh;
+.collection-link {
+    text-align: center;
+    margin-top: 65px;
+}
+
+.collection-link a {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: .221em;
+    padding: 12px 0;
+    border-bottom: 1px solid black;
+}
+
+/* VIDEO */
+
+.film {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #f0e5d9;
+    align-items: center;
+    padding: 70px 10%;
+    gap: 12%;
+}
+
+.film-copy {
+    position: relative;
+    z-index: 5;
+}
+
+.film-copy h2 {
+    margin: 30px 0;
+}
+
+.film-copy p {
+    font-size: 13px;
+    line-height: 2;
+    letter-spacing: .08em;
+    max-width: 350px;
+}
+
+.film-media {
+    position: relative;
+    overflow: hidden;
+    background: #ddd0c4;
+    aspect-ratio: 9 / 16;
+    max-height: 680px;
+}
+
+.film-media video {
+    width: 100%;
+    height: 100%;
     object-fit: cover;
 }
 
-.editorial-copy {
-    padding: 50px 12%;
-    text-align: center;
+.film-media video[hidden] {
+    display: none;
 }
 
-.editorial-copy p {
-    margin-top: 30px;
-    font-size: 14px;
-    line-height: 2;
-    letter-spacing: .06em;
+.film-caption {
+    margin-top: 15px;
+    font-size: 9px;
+    letter-spacing: .221em;
+}
+
+.video-control {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    padding: 10px 15px;
+    color: white;
+    background: rgba(0,0,0,.4);
+    border: 1px solid white;
+    font-size: 10px;
+    letter-spacing: .15em;
+}
+
+.video-fallback {
+    position: absolute;
+    inset: 0;
+    display: none;
+}
+
+.video-fallback img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.video-fallback.active {
+    display: block;
 }
 
 /* SIMBA LUGU */
 
 .story {
     position: relative;
-    background: var(--cream);
-    padding: 150px 12%;
+    padding: 145px 10%;
     text-align: center;
 }
 
 .story h2 {
-    margin: 35px 0;
+    margin: 30px 0;
 }
 
 .story p {
-    max-width: 580px;
+    max-width: 540px;
     margin: 0 auto;
-    font-size: 16px;
-    line-height: 2;
-    letter-spacing: .06em;
+    font-size: 14px;
+    letter-spacing: .09em;
+    line-height: 2.1;
 }
 
-.story .signature {
-    color: var(--ginger);
+.simba-signature {
     font-family: "Radley", Georgia, serif;
-    font-size: 42px;
     font-style: italic;
-    margin-top: 45px;
+    font-size: 44px;
+    color: var(--ginger);
+    margin-top: 40px;
 }
 
-/* PAKEND */
+/* KINKEKOTT */
 
 .packaging {
-    padding: 120px 8%;
+    display: grid;
+    grid-template-columns: 1fr .8fr;
+    align-items: center;
+    gap: 12%;
+    margin: 0 8% 110px;
+    padding-top: 60px;
+    border-top: 1px solid black;
 }
 
-.packaging-intro {
-    margin-bottom: 70px;
+.packaging-image {
+    overflow: hidden;
+    background: #f5f2ee;
 }
 
-.packaging-intro p {
-    margin-top: 20px;
+.packaging-image img {
+    aspect-ratio: 4 / 5;
+    object-fit: contain;
+    transition: transform 1s ease;
+}
+
+.packaging-image:hover img {
+    transform: scale(1.035);
+}
+
+.packaging-copy h2 {
+    margin: 25px 0;
+}
+
+.packaging-copy p {
     font-size: 14px;
     letter-spacing: .08em;
-    line-height: 1.8;
+    line-height: 2;
 }
 
-.packaging-images {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 30px;
-}
-
-.packaging-images figure:nth-child(2) {
-    margin-top: 100px;
-}
-
-.packaging-images img {
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-}
-
-/* KONTAKT */
+/* MUST KONTAKTIOSA */
 
 footer {
     background: var(--black);
     color: white;
-    padding: 100px 6% 30px;
+    padding: 90px 6% 30px;
     text-align: center;
 }
 
 footer .logo {
-    font-size: clamp(70px, 17vw, 240px);
+    font-size: clamp(65px, 15vw, 230px);
+    margin: 50px 0;
 }
 
-footer p {
-    font-size: 14px;
-    line-height: 1.9;
+.footer-slogan {
+    font-size: 13px;
     letter-spacing: .221em;
-    margin: 35px 0;
+    line-height: 2;
 }
 
-.instagram {
+.shop-title {
+    font-family: "Radley", Georgia, serif;
+    font-size: clamp(30px, 4vw, 55px);
+    margin-top: 55px;
+}
+
+.footer-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 30px;
+}
+
+.yaga-link,
+.instagram-link {
     display: inline-block;
-    border: 1px solid white;
-    font-size: 12px;
+    padding: 17px 30px;
+    font-size: 11px;
     letter-spacing: .221em;
-    padding: 16px 30px;
-    transition: .3s;
+    border: 1px solid white;
+    transition: .3s ease;
 }
 
-.instagram:hover {
+.yaga-link {
+    background: white;
+    color: black;
+}
+
+.yaga-link:hover {
+    background: #e8ba98;
+    border-color: #e8ba98;
+}
+
+.instagram-link:hover {
     background: white;
     color: black;
 }
@@ -455,19 +580,86 @@ footer p {
 .footer-bottom {
     display: flex;
     justify-content: space-between;
-    border-top: 1px solid #555;
+    align-items: center;
+    gap: 10px;
+    margin-top: 85px;
     padding-top: 25px;
-    margin-top: 80px;
+    border-top: 1px solid #555;
     font-size: 9px;
     letter-spacing: .15em;
+}
+
+/* PILTIDE SUURELT VAATAMINE */
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    border: 0;
+    background: rgba(12,12,12,.96);
+    color: white;
+    padding: 65px 25px 35px;
+}
+
+.lightbox[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 20px;
+    animation: fadeIn .3s ease;
+}
+
+.lightbox::backdrop {
+    background: rgba(12,12,12,.96);
+}
+
+.lightbox img {
+    width: auto;
+    height: auto;
+    max-width: 90vw;
+    max-height: 80vh;
+    max-height: 80dvh;
+    object-fit: contain;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 18px;
+    right: 30px;
+    font-size: 40px;
+    line-height: 1;
+    color: white;
+    border: 0;
+    background: none;
+    padding: 8px;
+}
+
+.lightbox-caption {
+    font-size: 11px;
+    letter-spacing: .221em;
+    text-transform: uppercase;
+}
+
+body.lightbox-open {
+    overflow: hidden;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
 
 /* KERIMISANIMATSIOONID */
 
 .js .reveal {
     opacity: 0;
-    transform: translateY(45px);
-    transition: opacity 1s ease,
+    transform: translateY(40px);
+    transition: opacity .9s ease,
                 transform 1.2s cubic-bezier(.2,.7,.2,1);
 }
 
@@ -477,11 +669,11 @@ footer p {
 }
 
 .delay {
-    transition-delay: .18s !important;
+    transition-delay: .15s !important;
 }
 
-.hero-copy {
-    animation: enter 1.5s ease both;
+.delay-two {
+    transition-delay: .3s !important;
 }
 
 @keyframes enter {
@@ -489,6 +681,7 @@ footer p {
         opacity: 0;
         transform: translateY(20px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -513,19 +706,20 @@ footer p {
 
     nav a {
         font-size: 9px;
-        letter-spacing: .08em;
+        letter-spacing: .06em;
     }
 
     .hero {
         grid-template-columns: 1fr;
+        min-height: auto;
     }
 
     .hero-copy {
-        padding: 80px 8%;
+        padding: 75px 6%;
     }
 
     .hero-copy .logo {
-        font-size: 65px;
+        font-size: clamp(52px, 15vw, 80px);
     }
 
     .hero-media {
@@ -536,49 +730,62 @@ footer p {
     }
 
     .hair-one {
-        width: 90px;
+        width: 85px;
     }
 
     .hair-two {
-        width: 100px;
+        width: 95px;
         left: 75%;
     }
 
+    .hair-three,
+    .hair-four,
+    .hair-five {
+        width: 90px;
+    }
+
     .collection {
-        padding: 80px 6%;
+        padding: 75px 6%;
     }
 
-    .collection-header {
-        margin-bottom: 45px;
+    .collection-heading {
+        margin-bottom: 40px;
     }
 
-    .collection-layout {
-        column-gap: 20px;
-        row-gap: 40px;
-        grid-template-columns: 1fr 1fr;
+    .collection-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 35px 15px;
     }
 
-    .offset {
-        margin-top: 60px;
+    .product:nth-child(3n+2) {
+        margin-top: 0;
+    }
+
+    .product:nth-child(even) {
+        margin-top: 25px;
     }
 
     figcaption {
-        font-size: 8px;
-        letter-spacing: .1em;
+        font-size: 9px;
+        letter-spacing: .12em;
     }
 
-    .editorial {
+    .film {
         grid-template-columns: 1fr;
-        margin-bottom: 70px;
+        padding: 65px 9%;
+        gap: 35px;
     }
 
-    .editorial img {
-        height: auto;
-        min-height: 0;
+    .film-copy {
+        text-align: center;
     }
 
-    .editorial-copy {
-        padding: 65px 10%;
+    .film-copy p {
+        margin: 0 auto;
+    }
+
+    .film-media {
+        max-height: 580px;
     }
 
     .story {
@@ -586,28 +793,25 @@ footer p {
     }
 
     .packaging {
-        padding: 80px 6%;
+        grid-template-columns: 1fr;
+        margin: 0 6% 70px;
+        gap: 30px;
     }
 
-    .packaging-images {
-        gap: 15px;
-    }
-
-    .packaging-images figure:nth-child(2) {
-        margin-top: 45px;
-    }
-
-    .hair-three {
-        width: 110px;
+    .packaging-copy {
+        text-align: center;
     }
 
     footer {
-        padding: 70px 6% 25px;
+        padding: 65px 6% 25px;
     }
 
     .footer-bottom {
-        gap: 10px;
         font-size: 8px;
+    }
+
+    .lightbox-close {
+        right: 15px;
     }
 }
 
@@ -633,12 +837,14 @@ footer p {
 
 <body>
 
+<!-- MENÜÜ -->
+
 <header>
 
     <a class="logo" href="#avaleht">SOSNI</a>
 
     <nav>
-        <a href="#tooted">Tooted</a>
+        <a href="#collection">Collection</a>
         <a href="#lugu">Meie lugu</a>
         <a href="#kontakt">Kontakt</a>
     </nav>
@@ -651,10 +857,19 @@ footer p {
 
 <section class="hero" id="avaleht">
 
-    <svg class="hair hair-one" viewBox="0 0 160 160" aria-hidden="true">
-        <path stroke-width=".85" d="M25 5 Q110 55 58 148"/>
-        <path stroke-width=".45" d="M48 22 Q108 76 90 137"/>
-        <path stroke-width=".65" d="M10 31 Q55 62 45 97"/>
+    <svg class="hair hair-one"
+         viewBox="0 0 160 160"
+         aria-hidden="true">
+
+        <path stroke-width=".85"
+              d="M25 5 Q110 55 58 148"/>
+
+        <path stroke-width=".45"
+              d="M48 22 Q108 76 90 137"/>
+
+        <path stroke-width=".65"
+              d="M10 31 Q55 62 45 97"/>
+
     </svg>
 
     <div class="hero-copy">
@@ -670,7 +885,7 @@ footer p {
             Inspired by Simba
         </div>
 
-        <a class="discover" href="#tooted">
+        <a class="discover" href="#collection">
             AVASTA ↓
         </a>
 
@@ -678,40 +893,35 @@ footer p {
 
     <div class="hero-media">
 
-        <img src="images/sosni_roosa.jpeg"
-             alt="SOSNI roosa aksessuaar">
+        <button class="image-button"
+                aria-label="Vaata SOSNI Säde fotot suurelt">
 
-        <video id="heroVideo"
-               muted
-               loop
-               playsinline
-               preload="metadata"
-               aria-label="SOSNI video">
+            <img class="zoomable"
+                 src="images/sosni_s%C3%A4de_kotiga.jpg"
+                 alt="SOSNI Säde"
+                 fetchpriority="high">
 
-            <source src="videos/IMG_8198%202.mov"
-                    type="video/quicktime">
-
-        </video>
-
-        <button id="videoControl"
-                class="video-control"
-                type="button"
-                hidden>
-            ESITA
         </button>
 
     </div>
 
-    <svg class="hair hair-two" viewBox="0 0 180 130" aria-hidden="true">
-        <path stroke-width=".7" d="M5 10 Q110 8 155 118"/>
-        <path stroke-width=".45" d="M36 5 Q143 31 169 89"/>
+    <svg class="hair hair-two"
+         viewBox="0 0 180 130"
+         aria-hidden="true">
+
+        <path stroke-width=".7"
+              d="M5 10 Q110 8 155 118"/>
+
+        <path stroke-width=".45"
+              d="M36 5 Q143 31 169 89"/>
+
     </svg>
 
 </section>
 
 <!-- LIIKUV TEKST -->
 
-<div class="ribbon" aria-hidden="true">
+<div class="ribbon" id="ribbon">
 
     <div class="ribbon-track">
 
@@ -724,7 +934,7 @@ footer p {
             <i></i>
         </div>
 
-        <div class="ribbon-group">
+        <div class="ribbon-group" aria-hidden="true">
             <span>Aksessuaar, mis ei jää märkamata.</span>
             <i></i>
             <span>SOSNI</span>
@@ -735,99 +945,259 @@ footer p {
 
     </div>
 
+    <button class="ribbon-control"
+            id="ribbonControl"
+            type="button">PAUS</button>
+
 </div>
 
-<!-- TOOTEGALERII -->
+<!-- COLLECTION -->
 
-<section class="collection" id="tooted">
+<section class="collection" id="collection">
 
-    <div class="collection-header reveal">
-        <div class="section-number">01 / Kollektsioon</div>
-        <h2>SOSNI collection.</h2>
+    <div class="collection-heading reveal">
+        <div class="eyebrow">01 / SOSNI</div>
+        <h2>Collection.</h2>
     </div>
 
-    <div class="collection-layout">
+    <div class="collection-grid">
 
-        <figure class="reveal">
-            <div class="photo">
-                <img src="images/sosni_roosa.jpeg"
-                     alt="Roosa SOSNI"
-                     loading="lazy">
-            </div>
-            <figcaption>
-                <span>Roosa</span>
-                <span>01</span>
-            </figcaption>
-        </figure>
+        <!-- SALU -->
 
-        <figure class="offset reveal delay">
-            <div class="photo">
-                <img src="images/sosni_salu.PNG"
-                     alt="SOSNI Salu"
-                     loading="lazy">
+        <figure class="product reveal">
+
+            <div class="product-image">
+
+                <button class="image-button"
+                        aria-label="Vaata Salu suurelt">
+
+                    <img class="zoomable"
+                         src="images/sosni_salu_2.jpg"
+                         alt="Salu"
+                         loading="lazy">
+
+                </button>
+
             </div>
+
             <figcaption>
                 <span>Salu</span>
-                <span>02</span>
+                <span class="image-number">01</span>
             </figcaption>
+
         </figure>
 
-        <figure class="reveal">
-            <div class="photo">
-                <img src="images/sosni%20must.PNG"
-                     alt="Must SOSNI"
-                     loading="lazy">
+        <!-- SAMMAL -->
+
+        <figure class="product reveal delay">
+
+            <div class="product-image">
+
+                <button class="image-button"
+                        aria-label="Vaata Sammalt suurelt">
+
+                    <img class="zoomable"
+                         src="images/sosni_sammal.jpg"
+                         alt="Sammal"
+                         loading="lazy">
+
+                </button>
+
             </div>
+
             <figcaption>
-                <span>Must</span>
-                <span>03</span>
+                <span>Sammal</span>
+                <span class="image-number">02</span>
             </figcaption>
+
         </figure>
 
-        <figure class="offset reveal delay">
-            <div class="photo">
-                <img src="images/hall_sosni.PNG"
-                     alt="Hall SOSNI"
-                     loading="lazy">
+        <!-- SÄDE -->
+
+        <figure class="product reveal delay-two">
+
+            <div class="product-image">
+
+                <button class="image-button"
+                        aria-label="Vaata Sädet suurelt">
+
+                    <img class="zoomable"
+                         src="images/sosni_s%C3%A4de.jpg"
+                         alt="Säde"
+                         loading="lazy">
+
+                </button>
+
             </div>
+
+            <figcaption>
+                <span>Säde</span>
+                <span class="image-number">03</span>
+            </figcaption>
+
+        </figure>
+
+        <!-- SULA -->
+
+        <figure class="product reveal">
+
+            <div class="product-image">
+
+                <button class="image-button"
+                        aria-label="Vaata Sula suurelt">
+
+                    <img class="zoomable"
+                         src="images/sosni_sula.jpg"
+                         alt="Sula"
+                         loading="lazy">
+
+                </button>
+
+            </div>
+
+            <figcaption>
+                <span>Sula</span>
+                <span class="image-number">04</span>
+            </figcaption>
+
+        </figure>
+
+        <!-- SÜSI -->
+
+        <figure class="product reveal delay">
+
+            <div class="product-image">
+
+                <button class="image-button"
+                        aria-label="Vaata Süsi suurelt">
+
+                    <img class="zoomable"
+                         src="images/sosni_s%C3%BCsi.jpg"
+                         alt="Süsi"
+                         loading="lazy">
+
+                </button>
+
+            </div>
+
+            <figcaption>
+                <span>Süsi</span>
+                <span class="image-number">05</span>
+            </figcaption>
+
+        </figure>
+
+        <!-- HALL -->
+
+        <figure class="product reveal delay-two">
+
+            <div class="product-image">
+
+                <button class="image-button"
+                        aria-label="Vaata halli SOSNI fotot suurelt">
+
+                    <img class="zoomable"
+                         src="images/hall_sosni.PNG"
+                         alt="Hall SOSNI"
+                         loading="lazy">
+
+                </button>
+
+            </div>
+
             <figcaption>
                 <span>Hall</span>
-                <span>04</span>
+                <span class="image-number">06</span>
             </figcaption>
+
         </figure>
 
-        <figure class="reveal">
-            <div class="photo">
-                <img src="images/sosni_%20valge.PNG"
-                     alt="Valge SOSNI"
-                     loading="lazy">
-            </div>
-            <figcaption>
-                <span>Valge</span>
-                <span>05</span>
-            </figcaption>
-        </figure>
+    </div>
+
+    <div class="collection-link reveal">
+
+        <a href="https://www.yaga.ee/sosni"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            AVASTA KOLLEKTSIOON YAGAS ↗
+
+        </a>
 
     </div>
 
 </section>
 
-<!-- ELUSTIIL -->
+<!-- VIDEO -->
 
-<section class="editorial reveal">
+<section class="film">
 
-    <img src="images/sosni_s%C3%A4de_%20reisil.PNG"
-         alt="SOSNI Säde reisil"
-         loading="lazy">
+    <svg class="hair hair-five"
+         viewBox="0 0 160 160"
+         aria-hidden="true">
 
-    <div class="editorial-copy">
-        <div class="section-number">SOSNI / 06</div>
+        <path stroke-width=".65"
+              d="M10 5 Q120 60 70 150"/>
 
-        <h2>Säde.</h2>
+        <path stroke-width=".4"
+              d="M30 15 Q140 80 110 155"/>
+
+    </svg>
+
+    <div class="film-copy reveal">
+
+        <div class="eyebrow">02 / In motion</div>
+
+        <h2>
+            Valguse<br>
+            puudutus.
+        </h2>
 
         <p>
-            Aksessuaar, mis ei jää märkamata.
+            Iga valguskiir toob esile midagi uut.
+            Peegeldused, sillerdus ja detailid.
         </p>
+
+    </div>
+
+    <div class="reveal delay">
+
+        <div class="film-media">
+
+            <video id="sosniVideo"
+                   muted
+                   loop
+                   playsinline
+                   preload="metadata"
+                   poster="images/sosni_s%C3%A4de.jpg"
+                   aria-label="SOSNI aksessuaar päikesevalguses">
+
+                <source src="videos/IMG_8198%202.mov"
+                        type="video/quicktime">
+
+            </video>
+
+            <div class="video-fallback" id="videoFallback">
+
+                <img src="images/sosni_s%C3%A4de.jpg"
+                     alt="SOSNI Säde">
+
+            </div>
+
+            <button class="video-control"
+                    id="videoControl"
+                    type="button">
+
+                ESITA
+
+            </button>
+
+        </div>
+
+        <div class="film-caption">
+            SOSNI / IN THE SUNLIGHT
+        </div>
+
     </div>
 
 </section>
@@ -836,73 +1206,86 @@ footer p {
 
 <section class="story" id="lugu">
 
-    <svg class="hair hair-three" viewBox="0 0 190 190" aria-hidden="true">
-        <path stroke-width=".7" d="M10 30 Q165 20 110 175"/>
-        <path stroke-width=".4" d="M35 10 Q180 90 170 150"/>
+    <svg class="hair hair-three"
+         viewBox="0 0 190 190"
+         aria-hidden="true">
+
+        <path stroke-width=".7"
+              d="M10 30 Q165 20 110 175"/>
+
+        <path stroke-width=".4"
+              d="M35 10 Q180 90 170 150"/>
+
     </svg>
 
     <div class="reveal">
 
-        <div class="section-number">
-            02 / Meie lugu
+        <div class="eyebrow">
+            03 / The inspiration
         </div>
 
         <h2>It started with Simba.</h2>
 
         <p>
             SOSNI on inspireeritud minu kassist Simbast.
-            Väike isiklik lugu, millest kasvas välja
-            omanäoline aksessuaaribränd.
+            Temast sai alguse väike isiklik lugu,
+            millest kasvas välja omanäoline
+            aksessuaaribränd.
         </p>
 
-        <div class="signature">
+        <div class="simba-signature">
             Simba
         </div>
 
     </div>
 
-    <svg class="hair hair-four" viewBox="0 0 160 160" aria-hidden="true">
-        <path stroke-width=".7" d="M10 15 Q140 45 70 150"/>
-        <path stroke-width=".4" d="M25 5 Q120 85 115 145"/>
+    <svg class="hair hair-four"
+         viewBox="0 0 160 160"
+         aria-hidden="true">
+
+        <path stroke-width=".7"
+              d="M10 15 Q140 45 70 150"/>
+
+        <path stroke-width=".4"
+              d="M25 5 Q120 85 115 145"/>
+
     </svg>
 
 </section>
 
-<!-- PAKEND -->
+<!-- KINKEKOTT -->
 
 <section class="packaging">
 
-    <div class="packaging-intro reveal">
+    <div class="packaging-image reveal">
 
-        <div class="section-number">03 / Pakend</div>
+        <button class="image-button"
+                aria-label="Vaata SOSNI kinkekotti suurelt">
 
-        <h2>Wrapped by SOSNI.</h2>
+            <img class="zoomable"
+                 src="images/kinkekott.png"
+                 alt="SOSNI kinkekott"
+                 loading="lazy">
 
-        <p>
-            Must ja valge. Iga detail loeb.
-        </p>
+        </button>
 
     </div>
 
-    <div class="packaging-images">
+    <div class="packaging-copy reveal delay">
 
-        <figure class="reveal">
-            <div class="photo">
-                <img src="images/sosni%20kinkekott.jpg"
-                     alt="SOSNI kinkepakend"
-                     loading="lazy">
-            </div>
-            <figcaption>SOSNI packaging</figcaption>
-        </figure>
+        <div class="eyebrow">
+            04 / Packaging
+        </div>
 
-        <figure class="reveal delay">
-            <div class="photo">
-                <img src="images/kinkekott.jpg"
-                     alt="SOSNI kinkekott"
-                     loading="lazy">
-            </div>
-            <figcaption>Gift edition</figcaption>
-        </figure>
+        <h2>
+            Wrapped<br>
+            by SOSNI.
+        </h2>
+
+        <p>
+            Must ja valge.<br>
+            Iga detail loeb.
+        </p>
 
     </div>
 
@@ -910,33 +1293,79 @@ footer p {
 
 </main>
 
-<!-- KONTAKT -->
+<!-- MUST KONTAKTIOSA -->
 
 <footer id="kontakt">
 
-    <div class="logo reveal">SOSNI</div>
+    <div class="eyebrow">
+        Find your SOSNI
+    </div>
 
-    <p>
+    <div class="logo reveal">
+        SOSNI
+    </div>
+
+    <p class="footer-slogan">
         Aksessuaar, mis ei jää<br>
         märkamata.
     </p>
 
-    <a class="instagram"
-       href="https://www.instagram.com/bysosni/"
-       target="_blank"
-       rel="noopener noreferrer">
+    <div class="shop-title reveal">
+        Osta SOSNI Yagast.
+    </div>
 
-        @bysosni ↗
+    <div class="footer-links">
 
-    </a>
+        <a class="yaga-link"
+           href="https://www.yaga.ee/sosni"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            OSTA YAGAST ↗
+
+        </a>
+
+        <a class="instagram-link"
+           href="https://www.instagram.com/bysosni/"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            @bysosni ↗
+
+        </a>
+
+    </div>
 
     <div class="footer-bottom">
         <span>© 2026 SOSNI</span>
         <span>Inspired by Simba</span>
-        <a href="#avaleht">Üles ↑</a>
+        <a href="#avaleht">ÜLES ↑</a>
     </div>
 
 </footer>
+
+<!-- PILTIDE SUURELT VAATAMINE -->
+
+<dialog class="lightbox"
+        id="lightbox"
+        aria-label="Suurendatud tootefoto">
+
+    <button class="lightbox-close"
+            id="lightboxClose"
+            type="button"
+            aria-label="Sulge pilt">
+
+        ×
+
+    </button>
+
+    <img id="lightboxImage" alt="">
+
+    <div class="lightbox-caption"
+         id="lightboxCaption">
+    </div>
+
+</dialog>
 
 <script>
 
@@ -944,7 +1373,7 @@ const reducedMotion = window.matchMedia(
     '(prefers-reduced-motion: reduce)'
 );
 
-// Kerimisel ilmuvad fotod ja tekstid
+// KERIMISEL ILMUVAD ELEMENDID
 
 if ('IntersectionObserver' in window) {
 
@@ -952,21 +1381,28 @@ if ('IntersectionObserver' in window) {
 
     const observer = new IntersectionObserver(
         entries => {
+
             entries.forEach(entry => {
+
                 if (entry.isIntersecting) {
+
                     entry.target.classList.add('visible');
                     observer.unobserve(entry.target);
+
                 }
+
             });
+
         },
         { threshold: 0.1 }
     );
 
     document.querySelectorAll('.reveal')
         .forEach(element => observer.observe(element));
+
 }
 
-// Liikuvad oranžid kassikarvad
+// LIIKUVAD ORANŽID KARVAD
 
 const hairs = document.querySelectorAll('.hair');
 
@@ -1001,48 +1437,186 @@ window.addEventListener('scroll', () => {
 
 }, { passive: true });
 
-// Video
+// LIIKUVA TEKSTI PAUS
 
-const video = document.getElementById('heroVideo');
-const control = document.getElementById('videoControl');
+const ribbon = document.getElementById('ribbon');
+const ribbonControl = document.getElementById('ribbonControl');
 
-video.addEventListener('loadedmetadata', () => {
+ribbonControl.addEventListener('click', () => {
 
-    control.hidden = false;
+    const paused = ribbon.classList.toggle('paused');
 
-    if (!reducedMotion.matches) {
-        video.play().catch(() => {
-            control.textContent = 'ESITA';
+    ribbonControl.textContent =
+        paused ? 'ESITA' : 'PAUS';
+
+});
+
+// PILTIDE AVAMINE
+
+const lightbox =
+    document.getElementById('lightbox');
+
+const lightboxImage =
+    document.getElementById('lightboxImage');
+
+const lightboxCaption =
+    document.getElementById('lightboxCaption');
+
+const lightboxClose =
+    document.getElementById('lightboxClose');
+
+let lastImageButton = null;
+
+document.querySelectorAll('.image-button')
+    .forEach(button => {
+
+        button.addEventListener('click', () => {
+
+            const image = button.querySelector('img');
+
+            if (!image || !image.naturalWidth) return;
+
+            lastImageButton = button;
+
+            lightboxImage.src = image.currentSrc || image.src;
+            lightboxImage.alt = image.alt;
+
+            lightboxCaption.textContent = image.alt;
+
+            document.body.classList.add('lightbox-open');
+
+            lightbox.showModal();
+            lightboxClose.focus();
+
         });
+
+    });
+
+function closeLightbox() {
+
+    if (lightbox.open) {
+        lightbox.close();
+    }
+
+}
+
+lightboxClose.addEventListener(
+    'click',
+    closeLightbox
+);
+
+lightbox.addEventListener('click', event => {
+
+    if (event.target === lightbox) {
+        closeLightbox();
     }
 
 });
 
+lightbox.addEventListener('close', () => {
+
+    document.body.classList.remove('lightbox-open');
+
+    lightboxImage.removeAttribute('src');
+
+    if (lastImageButton) {
+        lastImageButton.focus({ preventScroll: true });
+    }
+
+});
+
+// VIDEO
+
+const video = document.getElementById('sosniVideo');
+
+const videoControl =
+    document.getElementById('videoControl');
+
+const videoFallback =
+    document.getElementById('videoFallback');
+
+let manuallyPaused = false;
+
+function showVideoFallback() {
+
+    video.pause();
+    video.hidden = true;
+    videoFallback.classList.add('active');
+    videoControl.hidden = true;
+
+}
+
+video.addEventListener('error', showVideoFallback);
+
+video.querySelector('source')
+    .addEventListener('error', showVideoFallback);
+
 video.addEventListener('playing', () => {
-    video.classList.add('ready');
-    control.textContent = 'PAUS';
+
+    videoControl.textContent = 'PAUS';
+
 });
 
 video.addEventListener('pause', () => {
-    control.textContent = 'ESITA';
+
+    videoControl.textContent = 'ESITA';
+
 });
 
-video.addEventListener('error', () => {
-    control.hidden = true;
-    video.classList.remove('ready');
-});
-
-control.addEventListener('click', () => {
+videoControl.addEventListener('click', () => {
 
     if (video.paused) {
-        video.play().catch(() => {});
+
+        manuallyPaused = false;
+
+        video.play().catch(() => {
+            videoControl.textContent = 'ESITA';
+        });
+
     } else {
+
+        manuallyPaused = true;
         video.pause();
+
     }
 
 });
 
-video.load();
+// Video mängib ainult siis,
+// kui kasutaja jõuab video juurde.
+
+if ('IntersectionObserver' in window) {
+
+    const videoObserver = new IntersectionObserver(
+        entries => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    if (!reducedMotion.matches &&
+                        !manuallyPaused &&
+                        !video.hidden) {
+
+                        video.play().catch(() => {});
+
+                    }
+
+                } else {
+
+                    video.pause();
+
+                }
+
+            });
+
+        },
+        { threshold: 0.4 }
+    );
+
+    videoObserver.observe(video);
+
+}
 
 </script>
 
