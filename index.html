@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="et">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -55,12 +56,14 @@ a {
     text-decoration: none;
 }
 
-button, summary {
+button,
+summary {
     font: inherit;
     cursor: pointer;
 }
 
-img, video {
+img,
+video {
     display: block;
     width: 100%;
 }
@@ -96,6 +99,22 @@ h2 {
     font-size: 10px;
     letter-spacing: .221em;
     line-height: 1.8;
+}
+
+/* ÜHTSED NOOLEIKOONID */
+
+.link-arrow {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    margin-left: 5px;
+    vertical-align: middle;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
 }
 
 /* KERIMISINDIKAATOR */
@@ -150,6 +169,7 @@ nav a:hover {
 
 .hero {
     position: relative;
+    height: 100vh;
     height: 100svh;
     min-height: 550px;
     overflow: hidden;
@@ -270,7 +290,13 @@ nav a:hover {
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    font-size: 15px;
+    display: grid;
+    place-items: center;
+}
+
+.video-control svg {
+    width: 15px;
+    height: 15px;
 }
 
 /* ORANŽID KASSIKARVAD */
@@ -391,15 +417,18 @@ nav a:hover {
     min-width: 0;
 }
 
-.salu, .sula {
+.salu,
+.sula {
     grid-column: 1 / 5;
 }
 
-.sammal, .susi {
+.sammal,
+.susi {
     grid-column: 5 / 9;
 }
 
-.sade, .savi {
+.sade,
+.savi {
     grid-column: 9 / 13;
 }
 
@@ -444,7 +473,10 @@ nav a:hover {
     position: absolute;
     inset: auto 0 0;
     color: white;
-    background: linear-gradient(transparent, rgba(0,0,0,.45));
+    background: linear-gradient(
+        transparent,
+        rgba(0,0,0,.45)
+    );
     padding: 40px 15px 20px;
     text-align: center;
     font-size: 10px;
@@ -473,6 +505,7 @@ nav a:hover {
     color: black;
     display: grid;
     place-items: center;
+    transition: background .3s;
 }
 
 .zoom-button:hover {
@@ -487,9 +520,14 @@ figcaption {
 
 .product-caption {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     gap: 10px;
+    transition: color .3s;
+}
+
+.product-caption:hover {
+    color: var(--ginger);
 }
 
 .product-name {
@@ -499,32 +537,44 @@ figcaption {
 }
 
 .price {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
     font-size: 13px;
     white-space: nowrap;
     letter-spacing: .06em;
 }
 
-.included {
-    display: block;
-    margin-top: 8px;
-    font-size: 11px;
-    color: #666;
-    letter-spacing: .04em;
+.price .link-arrow {
+    margin-left: 0;
+    width: 10px;
+    height: 10px;
 }
+
+/* VÄRVIGALERII LÕPP */
 
 .collection-bottom {
     text-align: center;
-    margin: 55px 6% 0;
-    font-size: 11px;
-    line-height: 1.8;
-    letter-spacing: .12em;
+    margin: 65px 6% 0;
+}
+
+.collection-bottom p {
+    font-size: 12px;
+    line-height: 1.9;
+    letter-spacing: .06em;
+    color: #666;
 }
 
 .collection-bottom a {
-    display: inline-block;
-    margin-top: 12px;
-    border-bottom: 1px solid;
-    padding-bottom: 7px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 25px;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 8px;
+    font-size: 11px;
+    letter-spacing: .18em;
+    transition: color .3s;
 }
 
 .collection-bottom a:hover {
@@ -800,6 +850,9 @@ footer .logo {
 }
 
 .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
     font-size: 11px;
     letter-spacing: .18em;
     border-bottom: 1px solid #777;
@@ -900,26 +953,37 @@ footer .logo {
     border: 0;
     padding: 12px;
     z-index: 10;
+    display: grid;
+    place-items: center;
+}
+
+.lightbox-close svg,
+.lightbox-prev svg,
+.lightbox-next svg {
+    width: 26px;
+    height: 26px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
 .lightbox-close {
     right: 20px;
     top: 15px;
-    font-size: 36px;
 }
 
 .lightbox-prev {
     top: 50%;
     left: 10px;
     transform: translateY(-50%);
-    font-size: 30px;
 }
 
 .lightbox-next {
     top: 50%;
     right: 10px;
     transform: translateY(-50%);
-    font-size: 30px;
 }
 
 .lightbox-caption {
@@ -1054,8 +1118,18 @@ body.lightbox-open {
         font-size: 12px;
     }
 
-    .included {
-        font-size: 10px;
+    .price .link-arrow {
+        width: 9px;
+        height: 9px;
+    }
+
+    .collection-bottom {
+        margin-top: 45px;
+        padding: 0 5%;
+    }
+
+    .collection-bottom p {
+        font-size: 11px;
     }
 
     .zoom-button {
@@ -1127,8 +1201,13 @@ body.lightbox-open {
 
     .lightbox-prev,
     .lightbox-next {
-        font-size: 25px;
         padding: 6px;
+    }
+
+    .lightbox-prev svg,
+    .lightbox-next svg {
+        width: 20px;
+        height: 20px;
     }
 }
 
@@ -1193,7 +1272,7 @@ body.lightbox-open {
         loop
         playsinline
         preload="auto"
-        aria-label="SOSNI pahvik päikesevalguses"
+        aria-label="SOSNI pahvik"
     >
         <source
             src="videos/sosni_video_.mp4"
@@ -1229,6 +1308,7 @@ body.lightbox-open {
             fill="none"
             stroke="currentColor"
             stroke-width="1"
+            aria-hidden="true"
         >
             <path d="M10 1V26M3 19L10 26L17 19"/>
         </svg>
@@ -1242,7 +1322,9 @@ body.lightbox-open {
         type="button"
         hidden
     >
-        ▶
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M4 2L13 8L4 14Z" fill="currentColor"/>
+        </svg>
     </button>
 
 </section>
@@ -1324,14 +1406,25 @@ body.lightbox-open {
 
     <div class="collection-bottom reveal">
 
-        <p>Ostmiseks vali oma lemmikvärv.</p>
+        <p>
+            Iga pahviku hinnas sisaldub SOSNI kinkekott.
+        </p>
 
         <a
             href="https://www.yaga.ee/sosni"
             target="_blank"
             rel="noopener noreferrer"
         >
-            OSTA YAGAST ↗
+            OSTA YAGAST
+
+            <svg
+                class="link-arrow"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+            >
+                <path d="M3 13L13 3M5 3H13V11"/>
+            </svg>
+
         </a>
 
     </div>
@@ -1545,7 +1638,9 @@ body.lightbox-open {
         </h2>
 
         <p>
-            Eriline ka enne avamist. Iga SOSNI pahvik jõuab sinuni elegantses kinkepakendis.
+            Eriline ka enne avamist.
+            Iga SOSNI pahvik jõuab sinuni
+            elegantses kinkepakendis.
         </p>
 
     </div>
@@ -1578,7 +1673,16 @@ body.lightbox-open {
             target="_blank"
             rel="noopener noreferrer"
         >
-            OSTA YAGAST ↗
+            OSTA YAGAST
+
+            <svg
+                class="link-arrow"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+            >
+                <path d="M3 13L13 3M5 3H13V11"/>
+            </svg>
+
         </a>
 
         <a
@@ -1586,7 +1690,16 @@ body.lightbox-open {
             target="_blank"
             rel="noopener noreferrer"
         >
-            INSTAGRAM ↗
+            INSTAGRAM
+
+            <svg
+                class="link-arrow"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+            >
+                <path d="M3 13L13 3M5 3H13V11"/>
+            </svg>
+
         </a>
 
     </div>
@@ -1596,7 +1709,7 @@ body.lightbox-open {
         <span>© 2026 SOSNI</span>
 
         <span>
-            Käsitöö. Inspireeritud Simbast.
+            Õmmeldud minu poolt. Inspireeritud Simbast.
         </span>
 
         <span>BYSOSNI.COM</span>
@@ -1621,6 +1734,7 @@ body.lightbox-open {
         fill="none"
         stroke="currentColor"
         stroke-width="1.4"
+        aria-hidden="true"
     >
         <path d="M12 20V4M5 11l7-7 7 7"/>
     </svg>
@@ -1641,7 +1755,9 @@ body.lightbox-open {
         aria-label="Sulge foto"
         type="button"
     >
-        ×
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 5L19 19M19 5L5 19"/>
+        </svg>
     </button>
 
     <button
@@ -1650,7 +1766,9 @@ body.lightbox-open {
         aria-label="Eelmine foto"
         type="button"
     >
-        ←
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 12H4M11 5L4 12L11 19"/>
+        </svg>
     </button>
 
     <img id="lightboxImage" alt="">
@@ -1667,7 +1785,9 @@ body.lightbox-open {
         aria-label="Järgmine foto"
         type="button"
     >
-        →
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 12H20M13 5L20 12L13 19"/>
+        </svg>
     </button>
 
 </dialog>
@@ -1681,6 +1801,35 @@ const reducedMotion = window.matchMedia(
 );
 
 const shopUrl = 'https://www.yaga.ee/sosni';
+
+/* NOOLEIKOONID */
+
+const arrowIcon = `
+    <svg
+        class="link-arrow"
+        viewBox="0 0 16 16"
+        aria-hidden="true"
+    >
+        <path d="M3 13L13 3M5 3H13V11"/>
+    </svg>
+`;
+
+const playIcon = `
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M4 2L13 8L4 14Z" fill="currentColor"/>
+    </svg>
+`;
+
+const pauseIcon = `
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+        <path
+            d="M5 3V13M11 3V13"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+        />
+    </svg>
+`;
 
 /* TOOTED JA PILTIDE FAILINIMED */
 
@@ -1794,7 +1943,7 @@ products.forEach((product, index) => {
                 >
 
                 <div class="product-overlay">
-                    VAATA YAGAS ↗
+                    VAATA YAGAS ${arrowIcon}
                 </div>
 
             </a>
@@ -1812,6 +1961,7 @@ products.forEach((product, index) => {
                     fill="none"
                     stroke="currentColor"
                     stroke-width="1.5"
+                    aria-hidden="true"
                 >
                     <circle cx="10" cy="10" r="6"/>
                     <path d="M15 15L21 21M7 10H13M10 7V13"/>
@@ -1824,25 +1974,19 @@ products.forEach((product, index) => {
         <figcaption>
 
             <a
+                class="product-caption"
                 href="${shopUrl}"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="${product.name}, 25 eurot. Vaata Yagas."
             >
 
-                <span class="product-caption">
-
-                    <span class="product-name">
-                        ${product.name}
-                    </span>
-
-                    <span class="price">
-                        25 € ↗
-                    </span>
-
+                <span class="product-name">
+                    ${product.name}
                 </span>
 
-                <span class="included">
-                    Kinkekott hinna sees
+                <span class="price">
+                    25 € ${arrowIcon}
                 </span>
 
             </a>
@@ -2161,6 +2305,14 @@ function updateScroll() {
 
         });
 
+    } else {
+
+        hairs.forEach(hair => {
+
+            hair.style.translate = 'none';
+
+        });
+
     }
 
     ticking = false;
@@ -2279,7 +2431,7 @@ video.addEventListener('playing', () => {
 
     videoControl.hidden = false;
 
-    videoControl.textContent = 'Ⅱ';
+    videoControl.innerHTML = pauseIcon;
 
     videoControl.setAttribute(
         'aria-label',
@@ -2290,7 +2442,7 @@ video.addEventListener('playing', () => {
 
 video.addEventListener('pause', () => {
 
-    videoControl.textContent = '▶';
+    videoControl.innerHTML = playIcon;
 
     videoControl.setAttribute(
         'aria-label',
