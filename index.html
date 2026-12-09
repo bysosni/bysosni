@@ -2530,6 +2530,339 @@ document.addEventListener('visibilitychange', () => {
 });
 
 </script>
+<!-- SOSNI GOOGLE ANALYTICS JA KÜPSISED -->
 
+<style>
+
+.cookie-banner {
+    position: fixed;
+    bottom: 25px;
+    left: 25px;
+    width: 370px;
+    max-width: calc(100% - 50px);
+    background: #ffffff;
+    color: #151515;
+    border: 1px solid #e8e8e8;
+    box-shadow: 0 5px 35px rgba(0,0,0,.06);
+    padding: 28px;
+    z-index: 9999;
+    animation: cookieFade .6s ease;
+}
+
+.cookie-banner h3 {
+    font-family: "Radley", Georgia, serif;
+    font-weight: 400;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.cookie-banner p {
+    font-size: 12px;
+    line-height: 1.9;
+    color: #666;
+}
+
+.cookie-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.cookie-buttons button {
+    padding: 12px;
+    font-size: 10px;
+    letter-spacing: .12em;
+    border: 1px solid #151515;
+    background: white;
+    color: #151515;
+    cursor: pointer;
+    transition: background .3s;
+}
+
+.cookie-buttons button:hover {
+    background: #f4eee7;
+}
+
+.cookie-info {
+    display: inline-block;
+    font-size: 10px;
+    margin-top: 15px;
+    text-decoration: underline;
+}
+
+.cookie-settings {
+    display: block;
+    margin: 20px auto 0;
+    background: transparent;
+    border: none;
+    color: #aaa;
+    font-size: 10px;
+    letter-spacing: .08em;
+    cursor: pointer;
+}
+
+@keyframes cookieFade {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 760px) {
+
+    .cookie-banner {
+        bottom: 15px;
+        left: 15px;
+        width: calc(100% - 30px);
+        max-width: none;
+        padding: 22px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cookie-banner {
+        animation: none;
+    }
+}
+
+</style>
+
+<div
+    class="cookie-banner"
+    id="cookieBanner"
+    role="region"
+    aria-label="Küpsiste valikud"
+    hidden
+>
+
+    <h3>Sinu privaatsus.</h3>
+
+    <p>
+        Kasutame Google Analyticsi küpsiseid,
+        et mõista, kuidas meie veebilehte
+        kasutatakse. Valik on sinu.
+    </p>
+
+    <div class="cookie-buttons">
+
+        <button id="cookieReject" type="button">
+            KEELDU
+        </button>
+
+        <button id="cookieAccept" type="button">
+            NÕUSTUN
+        </button>
+
+    </div>
+
+    <a
+        class="cookie-info"
+        href="https://policies.google.com/privacy?hl=et"
+        target="_blank"
+        rel="noopener noreferrer"
+    >
+        Google'i privaatsuseeskirjad
+    </a>
+
+</div>
+
+<script>
+
+(function () {
+
+    const measurementId = 'G-NCL9VFFC00';
+    const consentKey = 'sosni_analytics_consent';
+
+    const banner =
+        document.getElementById('cookieBanner');
+
+    let analyticsLoaded = false;
+
+    function getConsent() {
+
+        try {
+            return localStorage.getItem(consentKey);
+        } catch {
+            return null;
+        }
+
+    }
+
+    function saveConsent(value) {
+
+        try {
+            localStorage.setItem(consentKey, value);
+        } catch {}
+
+    }
+
+    function startAnalytics() {
+
+        if (analyticsLoaded) return;
+
+        analyticsLoaded = true;
+
+        window['ga-disable-' + measurementId] = false;
+
+        window.dataLayer = window.dataLayer || [];
+
+        window.gtag = function () {
+            window.dataLayer.push(arguments);
+        };
+
+        gtag('consent', 'default', {
+            analytics_storage: 'granted',
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied'
+        });
+
+        gtag('js', new Date());
+
+        gtag('config', measurementId, {
+            allow_google_signals: false,
+            allow_ad_personalization_signals: false
+        });
+
+        const script = document.createElement('script');
+
+        script.async = true;
+
+        script.src =
+            'https://www.googletagmanager.com/gtag/js?id='
+            + measurementId;
+
+        document.head.appendChild(script);
+
+    }
+
+    function removeAnalyticsCookies() {
+
+        document.cookie.split(';').forEach(item => {
+
+            const name = item.split('=')[0].trim();
+
+            if (
+                name === '_ga' ||
+                name.startsWith('_ga_')
+            ) {
+
+                const domains = [
+                    '',
+                    location.hostname,
+                    'bysosni.com',
+                    '.bysosni.com'
+                ];
+
+                domains.forEach(domain => {
+
+                    document.cookie =
+                        name +
+                        '=; Max-Age=0; path=/' +
+                        (domain ? '; domain=' + domain : '');
+
+                });
+
+            }
+
+        });
+
+    }
+
+    function stopAnalytics() {
+
+        window['ga-disable-' + measurementId] = true;
+
+        removeAnalyticsCookies();
+
+    }
+
+    document
+        .getElementById('cookieAccept')
+        .addEventListener('click', function () {
+
+            const previouslyLoaded = analyticsLoaded;
+
+            saveConsent('accepted');
+
+            banner.hidden = true;
+
+            if (previouslyLoaded) {
+
+                location.reload();
+
+            } else {
+
+                startAnalytics();
+
+            }
+
+        });
+
+    document
+        .getElementById('cookieReject')
+        .addEventListener('click', function () {
+
+            saveConsent('rejected');
+
+            stopAnalytics();
+
+            banner.hidden = true;
+
+            if (analyticsLoaded) {
+
+                location.reload();
+
+            }
+
+        });
+
+    const settingsButton =
+        document.createElement('button');
+
+    settingsButton.className = 'cookie-settings';
+
+    settingsButton.type = 'button';
+
+    settingsButton.textContent = 'Küpsiste seaded';
+
+    settingsButton.addEventListener('click', function () {
+
+        banner.hidden = false;
+
+    });
+
+    const footer = document.querySelector('footer');
+
+    if (footer) {
+
+        footer.appendChild(settingsButton);
+
+    }
+
+    const consent = getConsent();
+
+    if (consent === 'accepted') {
+
+        startAnalytics();
+
+    } else if (consent !== 'rejected') {
+
+        banner.hidden = false;
+
+    }
+
+})();
+
+</script>
+
+<!-- SOSNI GOOGLE ANALYTICS LÕPP -->
 </body>
 </html>
